@@ -1,0 +1,2423 @@
+{
+ "method": "rtn",
+ "bits": 4,
+ "n_images": 8,
+ "rows": 512,
+ "quant_time_s": 9.546608232999972,
+ "layer": {
+  "calib_rel_mse": 0.007245540902052501,
+  "holdout_rel_mse": 0.00730209263068294,
+  "calib_mse": 0.017713127820631294,
+  "holdout_mse": 0.04536896089509052
+ },
+ "gap": 1.0078050389052968,
+ "fidelity": {
+  "kl": 0.20692944852635264,
+  "latent_kl64": 0.11438734922558069,
+  "top1": 0.515353737398982,
+  "nll": 6.085059262812138,
+  "ppl": 439.24584284563315
+ },
+ "layer_stats": [
+  {
+   "layer": 0,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.00043779556290246546,
+   "holdout_rel_mse": 0.0004403549537528306,
+   "calib_mse": 0.0006782630807720125,
+   "holdout_mse": 0.000679137883707881,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 0,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.00045795738697052,
+   "holdout_rel_mse": 0.0004597057413775474,
+   "calib_mse": 0.003861013799905777,
+   "holdout_mse": 0.0038505326956510544,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 0,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.00042665633372962475,
+   "holdout_rel_mse": 0.0004209373437333852,
+   "calib_mse": 0.0018381541594862938,
+   "holdout_mse": 0.0019361171871423721,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 0,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.01102377474308014,
+   "holdout_rel_mse": 0.007641816046088934,
+   "calib_mse": 0.0009440665016882122,
+   "holdout_mse": 0.0009708190336823463,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 0,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.002042285865172744,
+   "holdout_rel_mse": 0.01451178826391697,
+   "calib_mse": 0.0006659257924184203,
+   "holdout_mse": 0.1175907701253891,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 1,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.0019304398447275162,
+   "holdout_rel_mse": 0.0019056497840210795,
+   "calib_mse": 0.0024686057586222887,
+   "holdout_mse": 0.0024761988315731287,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 1,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.002387508051469922,
+   "holdout_rel_mse": 0.002467696089297533,
+   "calib_mse": 0.0001439072220819071,
+   "holdout_mse": 0.00016703360597603023,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 1,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.0013405191712081432,
+   "holdout_rel_mse": 0.0013401274336501956,
+   "calib_mse": 0.014181768521666527,
+   "holdout_mse": 0.01422298327088356,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 1,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.021727072075009346,
+   "holdout_rel_mse": 0.020980045199394226,
+   "calib_mse": 0.01085925754159689,
+   "holdout_mse": 0.010845096781849861,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 1,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.0016875514993444085,
+   "holdout_rel_mse": 0.010921018198132515,
+   "calib_mse": 0.0006131455302238464,
+   "holdout_mse": 0.06882207095623016,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 2,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.001733828685246408,
+   "holdout_rel_mse": 0.0017199786379933357,
+   "calib_mse": 0.002503785537555814,
+   "holdout_mse": 0.0025235905777662992,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 2,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.004809982609003782,
+   "holdout_rel_mse": 0.004772608634084463,
+   "calib_mse": 0.00040537689346820116,
+   "holdout_mse": 0.0004939119098708034,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 2,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.0018627176759764552,
+   "holdout_rel_mse": 0.001884950208477676,
+   "calib_mse": 0.0010596336796879768,
+   "holdout_mse": 0.0010664714500308037,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 2,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.01882050931453705,
+   "holdout_rel_mse": 0.01797974295914173,
+   "calib_mse": 0.0012586882803589106,
+   "holdout_mse": 0.0013566832058131695,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 2,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.0037128247786313295,
+   "holdout_rel_mse": 0.0038944988045841455,
+   "calib_mse": 0.00026343014906160533,
+   "holdout_mse": 0.00025059652398340404,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 3,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.0022800136357545853,
+   "holdout_rel_mse": 0.0022802576422691345,
+   "calib_mse": 0.0036796012427657843,
+   "holdout_mse": 0.0036876292433589697,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 3,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.007963906042277813,
+   "holdout_rel_mse": 0.006683488376438618,
+   "calib_mse": 0.0004971601301804185,
+   "holdout_mse": 0.000516452535521239,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 3,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.0025914404541254044,
+   "holdout_rel_mse": 0.002675989642739296,
+   "calib_mse": 0.0010324780596420169,
+   "holdout_mse": 0.0010998990619555116,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 3,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.011124997399747372,
+   "holdout_rel_mse": 0.011093037202954292,
+   "calib_mse": 0.0010942264925688505,
+   "holdout_mse": 0.0010762268211692572,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 3,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.001729820272885263,
+   "holdout_rel_mse": 0.006509667262434959,
+   "calib_mse": 0.000974526978097856,
+   "holdout_mse": 0.0002844085975084454,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 4,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.002314107958227396,
+   "holdout_rel_mse": 0.002343465108424425,
+   "calib_mse": 0.003894966561347246,
+   "holdout_mse": 0.003922177944332361,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 4,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.013509945943951607,
+   "holdout_rel_mse": 0.010762537829577923,
+   "calib_mse": 0.0004750922089442611,
+   "holdout_mse": 0.0004904029192402959,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 4,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.0024626702070236206,
+   "holdout_rel_mse": 0.0027957416605204344,
+   "calib_mse": 0.0009475857950747013,
+   "holdout_mse": 0.001135858241468668,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 4,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.008212123066186905,
+   "holdout_rel_mse": 0.008177571929991245,
+   "calib_mse": 0.0009594082948751748,
+   "holdout_mse": 0.0009655504254624248,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 4,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.0001244250452145934,
+   "holdout_rel_mse": 0.007440796121954918,
+   "calib_mse": 0.0041651008650660515,
+   "holdout_mse": 0.00032794574508443475,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 5,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.004311877302825451,
+   "holdout_rel_mse": 0.004329786170274019,
+   "calib_mse": 0.006206879857927561,
+   "holdout_mse": 0.006310128141194582,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 5,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.009066257625818253,
+   "holdout_rel_mse": 0.006592213176190853,
+   "calib_mse": 0.00028120444039814174,
+   "holdout_mse": 0.0004285717732273042,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 5,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.0016796709969639778,
+   "holdout_rel_mse": 0.0015254260506480932,
+   "calib_mse": 0.0012211708817631006,
+   "holdout_mse": 0.0011701540788635612,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 5,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.008117304183542728,
+   "holdout_rel_mse": 0.008257926441729069,
+   "calib_mse": 0.0010341547895222902,
+   "holdout_mse": 0.001303096767514944,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 5,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.00043205689871683717,
+   "holdout_rel_mse": 0.0004335122648626566,
+   "calib_mse": 0.0023022498935461044,
+   "holdout_mse": 0.0022596775088459253,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 6,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.004921767860651016,
+   "holdout_rel_mse": 0.004938903264701366,
+   "calib_mse": 0.006551188882440329,
+   "holdout_mse": 0.00663443747907877,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 6,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.00751504534855485,
+   "holdout_rel_mse": 0.005905428435653448,
+   "calib_mse": 0.00019853484991472214,
+   "holdout_mse": 0.0002613233809825033,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 6,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.0014670304954051971,
+   "holdout_rel_mse": 0.001491587609052658,
+   "calib_mse": 0.0015929547371342778,
+   "holdout_mse": 0.0018597770249471068,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 6,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.008558147586882114,
+   "holdout_rel_mse": 0.008973119780421257,
+   "calib_mse": 0.0012012457009404898,
+   "holdout_mse": 0.0015039619756862521,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 6,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.001380263245664537,
+   "holdout_rel_mse": 0.006143790669739246,
+   "calib_mse": 0.0010127164423465729,
+   "holdout_mse": 0.0074319010600447655,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 7,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.004659629426896572,
+   "holdout_rel_mse": 0.004754845984280109,
+   "calib_mse": 0.006375834345817566,
+   "holdout_mse": 0.0065638599917292595,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 7,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.008369223214685917,
+   "holdout_rel_mse": 0.006434179842472076,
+   "calib_mse": 0.0002703315403778106,
+   "holdout_mse": 0.0007099549984559417,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 7,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.0017115192022174597,
+   "holdout_rel_mse": 0.0018168059177696705,
+   "calib_mse": 0.001813959563151002,
+   "holdout_mse": 0.002182143973186612,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 7,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.008495605550706387,
+   "holdout_rel_mse": 0.008453410118818283,
+   "calib_mse": 0.0014548810431733727,
+   "holdout_mse": 0.0014841693919152021,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 7,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.0029387918766587973,
+   "holdout_rel_mse": 0.003580996533855796,
+   "calib_mse": 0.0005518952384591103,
+   "holdout_mse": 0.0008872005855664611,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 8,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.004358953796327114,
+   "holdout_rel_mse": 0.004365558270365,
+   "calib_mse": 0.007785755675286055,
+   "holdout_mse": 0.00790395773947239,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 8,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.018033789470791817,
+   "holdout_rel_mse": 0.015760987997055054,
+   "calib_mse": 0.000717461109161377,
+   "holdout_mse": 0.0008624366018921137,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 8,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.0020776630844920874,
+   "holdout_rel_mse": 0.0019696142990142107,
+   "calib_mse": 0.001773010939359665,
+   "holdout_mse": 0.0017648576758801937,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 8,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.008242740295827389,
+   "holdout_rel_mse": 0.008169569075107574,
+   "calib_mse": 0.0014517083764076233,
+   "holdout_mse": 0.0014551221393048763,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 8,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.008636778220534325,
+   "holdout_rel_mse": 0.007372563239187002,
+   "calib_mse": 0.0005359797505661845,
+   "holdout_mse": 0.0007979603251442313,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 9,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.003853983012959361,
+   "holdout_rel_mse": 0.0039228396490216255,
+   "calib_mse": 0.006512228399515152,
+   "holdout_mse": 0.006697031203657389,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 9,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.009043256752192974,
+   "holdout_rel_mse": 0.009221402928233147,
+   "calib_mse": 0.00044765102211385965,
+   "holdout_mse": 0.00046889547957107425,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 9,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.0025264720898121595,
+   "holdout_rel_mse": 0.002371506066992879,
+   "calib_mse": 0.001534000621177256,
+   "holdout_mse": 0.0015149257378652692,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 9,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.00827018078416586,
+   "holdout_rel_mse": 0.008287382312119007,
+   "calib_mse": 0.0013774668332189322,
+   "holdout_mse": 0.001413643592968583,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 9,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.009133955463767052,
+   "holdout_rel_mse": 0.009128578938543797,
+   "calib_mse": 0.0006099061574786901,
+   "holdout_mse": 0.0006342378910630941,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 10,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.005259798374027014,
+   "holdout_rel_mse": 0.00528366444632411,
+   "calib_mse": 0.007395062129944563,
+   "holdout_mse": 0.007479103282094002,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 10,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.008027792908251286,
+   "holdout_rel_mse": 0.008372540585696697,
+   "calib_mse": 0.0002901642001233995,
+   "holdout_mse": 0.0006186751998029649,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 10,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.0031609542202204466,
+   "holdout_rel_mse": 0.003166453680023551,
+   "calib_mse": 0.001599134411662817,
+   "holdout_mse": 0.0017002022359520197,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 10,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.008326047100126743,
+   "holdout_rel_mse": 0.009080283343791962,
+   "calib_mse": 0.0014822066295892,
+   "holdout_mse": 0.0017899139784276485,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 10,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.008759891614317894,
+   "holdout_rel_mse": 0.008231326937675476,
+   "calib_mse": 0.0006888186326250434,
+   "holdout_mse": 0.0007305119070224464,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 11,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.005932623520493507,
+   "holdout_rel_mse": 0.005901081953197718,
+   "calib_mse": 0.00889765564352274,
+   "holdout_mse": 0.008908882737159729,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 11,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.008842085488140583,
+   "holdout_rel_mse": 0.008831745944917202,
+   "calib_mse": 0.000381156278308481,
+   "holdout_mse": 0.0004195921355858445,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 11,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.004108223598450422,
+   "holdout_rel_mse": 0.004090431146323681,
+   "calib_mse": 0.0015534308040514588,
+   "holdout_mse": 0.0015963590703904629,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 11,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.00832049548625946,
+   "holdout_rel_mse": 0.008472859859466553,
+   "calib_mse": 0.0015908153727650642,
+   "holdout_mse": 0.0016881846822798252,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 11,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.009435677900910378,
+   "holdout_rel_mse": 0.009360911324620247,
+   "calib_mse": 0.0008156007970683277,
+   "holdout_mse": 0.0008261612383648753,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 12,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.0057917628437280655,
+   "holdout_rel_mse": 0.005873275920748711,
+   "calib_mse": 0.009497218765318394,
+   "holdout_mse": 0.009761099703609943,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 12,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.009250982664525509,
+   "holdout_rel_mse": 0.00929209589958191,
+   "calib_mse": 0.0005685323849320412,
+   "holdout_mse": 0.0007253602379933,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 12,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.004555396735668182,
+   "holdout_rel_mse": 0.004611776676028967,
+   "calib_mse": 0.0016173822805285454,
+   "holdout_mse": 0.0017001727828755975,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 12,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.00818148534744978,
+   "holdout_rel_mse": 0.008324617519974709,
+   "calib_mse": 0.0017741848714649677,
+   "holdout_mse": 0.0018463963642716408,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 12,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.009332770481705666,
+   "holdout_rel_mse": 0.009408627636730671,
+   "calib_mse": 0.00102962926030159,
+   "holdout_mse": 0.0010355201084166765,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 13,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.006226842757314444,
+   "holdout_rel_mse": 0.006349173374474049,
+   "calib_mse": 0.009936324320733547,
+   "holdout_mse": 0.010251029394567013,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 13,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.008362025022506714,
+   "holdout_rel_mse": 0.00796724297106266,
+   "calib_mse": 0.0005773579468950629,
+   "holdout_mse": 0.000705683312844485,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 13,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.004721141420304775,
+   "holdout_rel_mse": 0.0048259589821100235,
+   "calib_mse": 0.0018097548745572567,
+   "holdout_mse": 0.0018730488372966647,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 13,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.008402173407375813,
+   "holdout_rel_mse": 0.008523164317011833,
+   "calib_mse": 0.002024138579145074,
+   "holdout_mse": 0.002146516926586628,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 13,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.009528827853500843,
+   "holdout_rel_mse": 0.009446252137422562,
+   "calib_mse": 0.0012494572438299656,
+   "holdout_mse": 0.001418930827639997,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 14,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.005727725103497505,
+   "holdout_rel_mse": 0.005793678108602762,
+   "calib_mse": 0.008607104420661926,
+   "holdout_mse": 0.008762212470173836,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 14,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.008529449813067913,
+   "holdout_rel_mse": 0.008579964749515057,
+   "calib_mse": 0.0007848991081118584,
+   "holdout_mse": 0.000743720680475235,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 14,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.005009888205677271,
+   "holdout_rel_mse": 0.005030917003750801,
+   "calib_mse": 0.0020401980727910995,
+   "holdout_mse": 0.0020752791315317154,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 14,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.0088683245703578,
+   "holdout_rel_mse": 0.008980621583759785,
+   "calib_mse": 0.0022790657822042704,
+   "holdout_mse": 0.002372771967202425,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 14,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.009804971516132355,
+   "holdout_rel_mse": 0.009594342671334743,
+   "calib_mse": 0.0014505197759717703,
+   "holdout_mse": 0.001465615234337747,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 15,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.005420304834842682,
+   "holdout_rel_mse": 0.005438224878162146,
+   "calib_mse": 0.007877451367676258,
+   "holdout_mse": 0.00806664489209652,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 15,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.008477483876049519,
+   "holdout_rel_mse": 0.008721466176211834,
+   "calib_mse": 0.0009544827044010162,
+   "holdout_mse": 0.0010234707733616233,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 15,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.005001584533601999,
+   "holdout_rel_mse": 0.005000211298465729,
+   "calib_mse": 0.0024763678666204214,
+   "holdout_mse": 0.002524090465158224,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 15,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.00944801326841116,
+   "holdout_rel_mse": 0.009651776403188705,
+   "calib_mse": 0.0026957369409501553,
+   "holdout_mse": 0.002790664555504918,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 15,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.009668889455497265,
+   "holdout_rel_mse": 0.00732426205649972,
+   "calib_mse": 0.001717752544209361,
+   "holdout_mse": 0.002309076953679323,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 16,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.006675262935459614,
+   "holdout_rel_mse": 0.0067419386468827724,
+   "calib_mse": 0.010407594963908195,
+   "holdout_mse": 0.010717881843447685,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 16,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.008783050812780857,
+   "holdout_rel_mse": 0.008626626804471016,
+   "calib_mse": 0.0009853590745478868,
+   "holdout_mse": 0.0009813018841668963,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 16,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.005070898681879044,
+   "holdout_rel_mse": 0.005142725072801113,
+   "calib_mse": 0.0028589474968612194,
+   "holdout_mse": 0.0029876609332859516,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 16,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.009641825221478939,
+   "holdout_rel_mse": 0.00966761726886034,
+   "calib_mse": 0.0029794136062264442,
+   "holdout_mse": 0.0030847759917378426,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 16,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.009623242542147636,
+   "holdout_rel_mse": 0.0097562987357378,
+   "calib_mse": 0.002041175728663802,
+   "holdout_mse": 0.0019246009178459644,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 17,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.006580428220331669,
+   "holdout_rel_mse": 0.006596896331757307,
+   "calib_mse": 0.010755406692624092,
+   "holdout_mse": 0.01085512712597847,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 17,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.008660340681672096,
+   "holdout_rel_mse": 0.009048689156770706,
+   "calib_mse": 0.0010251724161207676,
+   "holdout_mse": 0.0010593465995043516,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 17,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.00490169133991003,
+   "holdout_rel_mse": 0.005032483953982592,
+   "calib_mse": 0.0032216596882790327,
+   "holdout_mse": 0.0033039276022464037,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 17,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.009691240265965462,
+   "holdout_rel_mse": 0.009962518699467182,
+   "calib_mse": 0.003311591688543558,
+   "holdout_mse": 0.003373838262632489,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 17,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.009708880446851254,
+   "holdout_rel_mse": 0.00956789217889309,
+   "calib_mse": 0.0022419607266783714,
+   "holdout_mse": 0.002455323003232479,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 18,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.0072708455845713615,
+   "holdout_rel_mse": 0.007348848972469568,
+   "calib_mse": 0.011732052080333233,
+   "holdout_mse": 0.011988111771643162,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 18,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.00919897947460413,
+   "holdout_rel_mse": 0.009004421532154083,
+   "calib_mse": 0.0008971791248768568,
+   "holdout_mse": 0.001197302364744246,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 18,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.004893080797046423,
+   "holdout_rel_mse": 0.004847203381359577,
+   "calib_mse": 0.003633287735283375,
+   "holdout_mse": 0.0038191569037735462,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 18,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.009991651400923729,
+   "holdout_rel_mse": 0.010076874867081642,
+   "calib_mse": 0.003657936118543148,
+   "holdout_mse": 0.003709784708917141,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 18,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.0096476711332798,
+   "holdout_rel_mse": 0.009691172279417515,
+   "calib_mse": 0.002527279779314995,
+   "holdout_mse": 0.0028097862377762794,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 19,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.00723022036254406,
+   "holdout_rel_mse": 0.007235549855977297,
+   "calib_mse": 0.012201864272356033,
+   "holdout_mse": 0.012339754030108452,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 19,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.008915127255022526,
+   "holdout_rel_mse": 0.009121597744524479,
+   "calib_mse": 0.0010469855042174459,
+   "holdout_mse": 0.0011464615818113089,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 19,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.005103115923702717,
+   "holdout_rel_mse": 0.004935934208333492,
+   "calib_mse": 0.003823153441771865,
+   "holdout_mse": 0.003758486360311508,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 19,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.010007284581661224,
+   "holdout_rel_mse": 0.010040812194347382,
+   "calib_mse": 0.0038529823068529367,
+   "holdout_mse": 0.0038924538530409336,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 19,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.009848382323980331,
+   "holdout_rel_mse": 0.009756451472640038,
+   "calib_mse": 0.0029090482275933027,
+   "holdout_mse": 0.0027894224040210247,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 20,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.007125083357095718,
+   "holdout_rel_mse": 0.007116625551134348,
+   "calib_mse": 0.011894340626895428,
+   "holdout_mse": 0.011979477480053902,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 20,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.008755672723054886,
+   "holdout_rel_mse": 0.009060883894562721,
+   "calib_mse": 0.00120910897385329,
+   "holdout_mse": 0.001492823357693851,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 20,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.00529552111402154,
+   "holdout_rel_mse": 0.005480192136019468,
+   "calib_mse": 0.003992963582277298,
+   "holdout_mse": 0.0040098316967487335,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 20,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.009816729463636875,
+   "holdout_rel_mse": 0.009931452572345734,
+   "calib_mse": 0.004051399417221546,
+   "holdout_mse": 0.00413304939866066,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 20,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.009690686129033566,
+   "holdout_rel_mse": 0.009802568703889847,
+   "calib_mse": 0.003104123054072261,
+   "holdout_mse": 0.0033751106821000576,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 21,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.008106966502964497,
+   "holdout_rel_mse": 0.008330810815095901,
+   "calib_mse": 0.013570014387369156,
+   "holdout_mse": 0.013973084278404713,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 21,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.009077225811779499,
+   "holdout_rel_mse": 0.009317443706095219,
+   "calib_mse": 0.0011965292505919933,
+   "holdout_mse": 0.001319859642535448,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 21,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.00526177603751421,
+   "holdout_rel_mse": 0.005262678489089012,
+   "calib_mse": 0.0042791347950696945,
+   "holdout_mse": 0.004222458694130182,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 21,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.009867940098047256,
+   "holdout_rel_mse": 0.00998962763696909,
+   "calib_mse": 0.0043510813266038895,
+   "holdout_mse": 0.004302330315113068,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 21,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.009734245017170906,
+   "holdout_rel_mse": 0.009742017835378647,
+   "calib_mse": 0.0034367572516202927,
+   "holdout_mse": 0.0035601621493697166,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 22,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.007502806838601828,
+   "holdout_rel_mse": 0.007525716442614794,
+   "calib_mse": 0.013022848404943943,
+   "holdout_mse": 0.013115301728248596,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 22,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.008884424343705177,
+   "holdout_rel_mse": 0.008993628434836864,
+   "calib_mse": 0.001417308347299695,
+   "holdout_mse": 0.001485780579969287,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 22,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.005527057219296694,
+   "holdout_rel_mse": 0.005446720868349075,
+   "calib_mse": 0.0044822292402386665,
+   "holdout_mse": 0.004547834396362305,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 22,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.00988205336034298,
+   "holdout_rel_mse": 0.009970263577997684,
+   "calib_mse": 0.004582202527672052,
+   "holdout_mse": 0.004557885229587555,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 22,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.009928876534104347,
+   "holdout_rel_mse": 0.010055706836283207,
+   "calib_mse": 0.0036938495468348265,
+   "holdout_mse": 0.0037757130339741707,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 23,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.006804308854043484,
+   "holdout_rel_mse": 0.006851096171885729,
+   "calib_mse": 0.012410436756908894,
+   "holdout_mse": 0.012611530721187592,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 23,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.009168030694127083,
+   "holdout_rel_mse": 0.009331438690423965,
+   "calib_mse": 0.002290967386215925,
+   "holdout_mse": 0.0021581833716481924,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 23,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.00536496052518487,
+   "holdout_rel_mse": 0.005503255408257246,
+   "calib_mse": 0.004831361584365368,
+   "holdout_mse": 0.0048979297280311584,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 23,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.009445476345717907,
+   "holdout_rel_mse": 0.009680667892098427,
+   "calib_mse": 0.005033201538026333,
+   "holdout_mse": 0.005093988962471485,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 23,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.010045095346868038,
+   "holdout_rel_mse": 0.00935029610991478,
+   "calib_mse": 0.004887887742370367,
+   "holdout_mse": 0.005110196769237518,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 24,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.007346000522375107,
+   "holdout_rel_mse": 0.007440877612680197,
+   "calib_mse": 0.013028763234615326,
+   "holdout_mse": 0.013191841542720795,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 24,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.009419052861630917,
+   "holdout_rel_mse": 0.009635236114263535,
+   "calib_mse": 0.0018878619885072112,
+   "holdout_mse": 0.0018875952810049057,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 24,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.00550888804718852,
+   "holdout_rel_mse": 0.005687950178980827,
+   "calib_mse": 0.004852364771068096,
+   "holdout_mse": 0.004832634702324867,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 24,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.009516297839581966,
+   "holdout_rel_mse": 0.009654993191361427,
+   "calib_mse": 0.005146832205355167,
+   "holdout_mse": 0.005049510858952999,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 24,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.010262536816298962,
+   "holdout_rel_mse": 0.010129855945706367,
+   "calib_mse": 0.0050557199865579605,
+   "holdout_mse": 0.004977111704647541,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 25,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.007515857927501202,
+   "holdout_rel_mse": 0.007615842390805483,
+   "calib_mse": 0.014471394009888172,
+   "holdout_mse": 0.014800433069467545,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 25,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.008924062363803387,
+   "holdout_rel_mse": 0.00931338407099247,
+   "calib_mse": 0.0021625226363539696,
+   "holdout_mse": 0.001956729684025049,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 25,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.0053757717832922935,
+   "holdout_rel_mse": 0.00575117114931345,
+   "calib_mse": 0.005015991628170013,
+   "holdout_mse": 0.004981067962944508,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 25,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.00922923069447279,
+   "holdout_rel_mse": 0.009517701342701912,
+   "calib_mse": 0.005305896978825331,
+   "holdout_mse": 0.005207921378314495,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 25,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.01030891016125679,
+   "holdout_rel_mse": 0.008810177445411682,
+   "calib_mse": 0.005883523728698492,
+   "holdout_mse": 0.009110214188694954,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 26,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.007146140094846487,
+   "holdout_rel_mse": 0.007243402302265167,
+   "calib_mse": 0.013646738603711128,
+   "holdout_mse": 0.013749144971370697,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 26,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.00953362975269556,
+   "holdout_rel_mse": 0.009486550465226173,
+   "calib_mse": 0.0023999628610908985,
+   "holdout_mse": 0.0023538656532764435,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 26,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.005482085049152374,
+   "holdout_rel_mse": 0.005653624422848225,
+   "calib_mse": 0.005105267278850079,
+   "holdout_mse": 0.005012301728129387,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 26,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.00910890381783247,
+   "holdout_rel_mse": 0.009331779554486275,
+   "calib_mse": 0.00550035759806633,
+   "holdout_mse": 0.00546015240252018,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 26,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.010210965760052204,
+   "holdout_rel_mse": 0.009916004724800587,
+   "calib_mse": 0.006540324073284864,
+   "holdout_mse": 0.006192011293023825,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 27,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.005898429546505213,
+   "holdout_rel_mse": 0.005883532576262951,
+   "calib_mse": 0.01181020773947239,
+   "holdout_mse": 0.011763082817196846,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 27,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.009139771573245525,
+   "holdout_rel_mse": 0.009220132604241371,
+   "calib_mse": 0.0033565161284059286,
+   "holdout_mse": 0.003269549459218979,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 27,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.005457369145005941,
+   "holdout_rel_mse": 0.005653882399201393,
+   "calib_mse": 0.0053441524505615234,
+   "holdout_mse": 0.005140394903719425,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 27,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.008841280825436115,
+   "holdout_rel_mse": 0.009094606153666973,
+   "calib_mse": 0.005841271951794624,
+   "holdout_mse": 0.005759240128099918,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 27,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.010078533552587032,
+   "holdout_rel_mse": 0.009381704963743687,
+   "calib_mse": 0.007747994735836983,
+   "holdout_mse": 0.0073146820068359375,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 28,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.004987953696399927,
+   "holdout_rel_mse": 0.0048389737494289875,
+   "calib_mse": 0.013050515204668045,
+   "holdout_mse": 0.012884181924164295,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 28,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.012228783220052719,
+   "holdout_rel_mse": 0.01211337186396122,
+   "calib_mse": 0.007461508736014366,
+   "holdout_mse": 0.0076514361426234245,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 28,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.0055825114250183105,
+   "holdout_rel_mse": 0.005814937874674797,
+   "calib_mse": 0.005234526935964823,
+   "holdout_mse": 0.005139891989529133,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 28,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.008653810247778893,
+   "holdout_rel_mse": 0.008905784226953983,
+   "calib_mse": 0.0058928984217345715,
+   "holdout_mse": 0.0056072501465678215,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 28,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.009904451668262482,
+   "holdout_rel_mse": 0.009808508679270744,
+   "calib_mse": 0.008758381009101868,
+   "holdout_mse": 0.007623206824064255,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 29,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.005866936407983303,
+   "holdout_rel_mse": 0.0057929265312850475,
+   "calib_mse": 0.01362232118844986,
+   "holdout_mse": 0.013466146774590015,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 29,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.009169327095150948,
+   "holdout_rel_mse": 0.009008372202515602,
+   "calib_mse": 0.007009383291006088,
+   "holdout_mse": 0.006911016069352627,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 29,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.00567979970946908,
+   "holdout_rel_mse": 0.005900802556425333,
+   "calib_mse": 0.005216717720031738,
+   "holdout_mse": 0.004913360811769962,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 29,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.008202703669667244,
+   "holdout_rel_mse": 0.008384652435779572,
+   "calib_mse": 0.005962663795799017,
+   "holdout_mse": 0.005647452548146248,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 29,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.009596665389835835,
+   "holdout_rel_mse": 0.00968700461089611,
+   "calib_mse": 0.010393719188869,
+   "holdout_mse": 0.008518203161656857,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 30,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.004977394826710224,
+   "holdout_rel_mse": 0.004773551132529974,
+   "calib_mse": 0.012296647764742374,
+   "holdout_mse": 0.011883320286870003,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 30,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.011477984488010406,
+   "holdout_rel_mse": 0.011790269054472446,
+   "calib_mse": 0.00906202383339405,
+   "holdout_mse": 0.009295105934143066,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 30,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.005813160445541143,
+   "holdout_rel_mse": 0.006111987866461277,
+   "calib_mse": 0.005249618552625179,
+   "holdout_mse": 0.004876506514847279,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 30,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.008056962862610817,
+   "holdout_rel_mse": 0.008450973778963089,
+   "calib_mse": 0.005965490359812975,
+   "holdout_mse": 0.005532686598598957,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 30,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.009398281574249268,
+   "holdout_rel_mse": 0.00960932020097971,
+   "calib_mse": 0.011808492243289948,
+   "holdout_mse": 0.009407139383256435,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 31,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.0064550116658210754,
+   "holdout_rel_mse": 0.006167186424136162,
+   "calib_mse": 0.013707950711250305,
+   "holdout_mse": 0.013109792955219746,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 31,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.008855344727635384,
+   "holdout_rel_mse": 0.008859990164637566,
+   "calib_mse": 0.00626770406961441,
+   "holdout_mse": 0.007092568092048168,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 31,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.005709645338356495,
+   "holdout_rel_mse": 0.005797559395432472,
+   "calib_mse": 0.0056853825226426125,
+   "holdout_mse": 0.005286249332129955,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 31,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.008031010627746582,
+   "holdout_rel_mse": 0.008347634226083755,
+   "calib_mse": 0.006475451402366161,
+   "holdout_mse": 0.005983671173453331,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 31,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.009611795656383038,
+   "holdout_rel_mse": 0.009782146662473679,
+   "calib_mse": 0.013501046225428581,
+   "holdout_mse": 0.010810568928718567,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 32,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.005267655942589045,
+   "holdout_rel_mse": 0.005155839491635561,
+   "calib_mse": 0.013155720196664333,
+   "holdout_mse": 0.012852605432271957,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 32,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.009357151575386524,
+   "holdout_rel_mse": 0.009244997054338455,
+   "calib_mse": 0.01126733236014843,
+   "holdout_mse": 0.01138514094054699,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 32,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.005815033335238695,
+   "holdout_rel_mse": 0.0058827525936067104,
+   "calib_mse": 0.005965410731732845,
+   "holdout_mse": 0.005592630244791508,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 32,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.007586550898849964,
+   "holdout_rel_mse": 0.007737189996987581,
+   "calib_mse": 0.00677989237010479,
+   "holdout_mse": 0.006343436427414417,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 32,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.010059216059744358,
+   "holdout_rel_mse": 0.010104465298354626,
+   "calib_mse": 0.016746886074543,
+   "holdout_mse": 0.014077259227633476,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 33,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.006098638754338026,
+   "holdout_rel_mse": 0.0059897927567362785,
+   "calib_mse": 0.01783180981874466,
+   "holdout_mse": 0.017620189115405083,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 33,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.02166971005499363,
+   "holdout_rel_mse": 0.020324693992733955,
+   "calib_mse": 0.026055699214339256,
+   "holdout_mse": 0.0259765163064003,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 33,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.005548665300011635,
+   "holdout_rel_mse": 0.005585768260061741,
+   "calib_mse": 0.005840390920639038,
+   "holdout_mse": 0.005476752296090126,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 33,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.006898568943142891,
+   "holdout_rel_mse": 0.007034803740680218,
+   "calib_mse": 0.006564570125192404,
+   "holdout_mse": 0.0062482175417244434,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 33,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.010036271996796131,
+   "holdout_rel_mse": 0.010319327004253864,
+   "calib_mse": 0.018786460161209106,
+   "holdout_mse": 0.015828393399715424,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 34,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.006490442901849747,
+   "holdout_rel_mse": 0.0063918642699718475,
+   "calib_mse": 0.014314753003418446,
+   "holdout_mse": 0.01394730992615223,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 34,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.01026640459895134,
+   "holdout_rel_mse": 0.01001056283712387,
+   "calib_mse": 0.010341603308916092,
+   "holdout_mse": 0.010092832148075104,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 34,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.005558998789638281,
+   "holdout_rel_mse": 0.005527563858777285,
+   "calib_mse": 0.0063666412606835365,
+   "holdout_mse": 0.006004682742059231,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 34,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.007020516786724329,
+   "holdout_rel_mse": 0.0071930293925106525,
+   "calib_mse": 0.007187246344983578,
+   "holdout_mse": 0.006743289530277252,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 34,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.009988456033170223,
+   "holdout_rel_mse": 0.010075940750539303,
+   "calib_mse": 0.02150176465511322,
+   "holdout_mse": 0.018704013898968697,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 35,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.0061574713326990604,
+   "holdout_rel_mse": 0.006129327695816755,
+   "calib_mse": 0.013260765001177788,
+   "holdout_mse": 0.012882721610367298,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 35,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.011520621366798878,
+   "holdout_rel_mse": 0.010846094228327274,
+   "calib_mse": 0.013862540945410728,
+   "holdout_mse": 0.01260171364992857,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 35,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.00553303025662899,
+   "holdout_rel_mse": 0.005501327570527792,
+   "calib_mse": 0.006754216738045216,
+   "holdout_mse": 0.006315549835562706,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 35,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.0069818515330553055,
+   "holdout_rel_mse": 0.007104366552084684,
+   "calib_mse": 0.0076407166197896,
+   "holdout_mse": 0.007194590754806995,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 35,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.009964382275938988,
+   "holdout_rel_mse": 0.010007240809500217,
+   "calib_mse": 0.025586506351828575,
+   "holdout_mse": 0.020787585526704788,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 36,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.006619004532694817,
+   "holdout_rel_mse": 0.006464209873229265,
+   "calib_mse": 0.015362477861344814,
+   "holdout_mse": 0.01472372468560934,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 36,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.010115165263414383,
+   "holdout_rel_mse": 0.009810743853449821,
+   "calib_mse": 0.011966420337557793,
+   "holdout_mse": 0.011215991340577602,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 36,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.005512949079275131,
+   "holdout_rel_mse": 0.005572666879743338,
+   "calib_mse": 0.007227354682981968,
+   "holdout_mse": 0.0069036949425935745,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 36,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.0070285131223499775,
+   "holdout_rel_mse": 0.007210779469460249,
+   "calib_mse": 0.008368059992790222,
+   "holdout_mse": 0.007994904182851315,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 36,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.009618877433240414,
+   "holdout_rel_mse": 0.009514912031590939,
+   "calib_mse": 0.029271554201841354,
+   "holdout_mse": 0.023954030126333237,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 37,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.006620454136282206,
+   "holdout_rel_mse": 0.00661331694573164,
+   "calib_mse": 0.016789758577942848,
+   "holdout_mse": 0.01633482798933983,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 37,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.008874276652932167,
+   "holdout_rel_mse": 0.008612296544015408,
+   "calib_mse": 0.012312162667512894,
+   "holdout_mse": 0.011448024772107601,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 37,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.005671202205121517,
+   "holdout_rel_mse": 0.0058030663058161736,
+   "calib_mse": 0.007740831933915615,
+   "holdout_mse": 0.007462736684828997,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 37,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.0069699520245194435,
+   "holdout_rel_mse": 0.0071614691987633705,
+   "calib_mse": 0.009038413874804974,
+   "holdout_mse": 0.008650774136185646,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 37,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.008777079172432423,
+   "holdout_rel_mse": 0.008818182162940502,
+   "calib_mse": 0.03721126168966293,
+   "holdout_mse": 0.03130228444933891,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 38,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.006409842520952225,
+   "holdout_rel_mse": 0.006602907087653875,
+   "calib_mse": 0.014928702265024185,
+   "holdout_mse": 0.014612310566008091,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 38,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.00893540307879448,
+   "holdout_rel_mse": 0.008767854422330856,
+   "calib_mse": 0.020328089594841003,
+   "holdout_mse": 0.01697535440325737,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 38,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.005654445383697748,
+   "holdout_rel_mse": 0.005741720553487539,
+   "calib_mse": 0.008029336109757423,
+   "holdout_mse": 0.007710326462984085,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 38,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.0066427504643797874,
+   "holdout_rel_mse": 0.006784260272979736,
+   "calib_mse": 0.009384678676724434,
+   "holdout_mse": 0.009019555523991585,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 38,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.009038349613547325,
+   "holdout_rel_mse": 0.00847647711634636,
+   "calib_mse": 0.046737756580114365,
+   "holdout_mse": 0.041153594851493835,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 39,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.006746867671608925,
+   "holdout_rel_mse": 0.006857170257717371,
+   "calib_mse": 0.014707525260746479,
+   "holdout_mse": 0.014312529005110264,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 39,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.008449094370007515,
+   "holdout_rel_mse": 0.007697465363889933,
+   "calib_mse": 0.01840158924460411,
+   "holdout_mse": 0.016602884978055954,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 39,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.005364251788705587,
+   "holdout_rel_mse": 0.005516375880688429,
+   "calib_mse": 0.008362632244825363,
+   "holdout_mse": 0.00806226022541523,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 39,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.006354488432407379,
+   "holdout_rel_mse": 0.006494069006294012,
+   "calib_mse": 0.009937076829373837,
+   "holdout_mse": 0.009613828733563423,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 39,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.009349244646728039,
+   "holdout_rel_mse": 0.009355018846690655,
+   "calib_mse": 0.05692579969763756,
+   "holdout_mse": 0.05067988485097885,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 40,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.006096135824918747,
+   "holdout_rel_mse": 0.006172024179250002,
+   "calib_mse": 0.015320420265197754,
+   "holdout_mse": 0.014916022308170795,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 40,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.008425739593803883,
+   "holdout_rel_mse": 0.008215416222810745,
+   "calib_mse": 0.02553997002542019,
+   "holdout_mse": 0.024181446060538292,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 40,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.005378940142691135,
+   "holdout_rel_mse": 0.005417422391474247,
+   "calib_mse": 0.009045968763530254,
+   "holdout_mse": 0.008876297622919083,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 40,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.006481768097728491,
+   "holdout_rel_mse": 0.006577880587428808,
+   "calib_mse": 0.010834049433469772,
+   "holdout_mse": 0.010508456267416477,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 40,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.009765585884451866,
+   "holdout_rel_mse": 0.0097185168415308,
+   "calib_mse": 0.07009177654981613,
+   "holdout_mse": 0.06195991486310959,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 41,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.005898400209844112,
+   "holdout_rel_mse": 0.005989321041852236,
+   "calib_mse": 0.017762357369065285,
+   "holdout_mse": 0.01739177294075489,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 41,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.008982885628938675,
+   "holdout_rel_mse": 0.008743503130972385,
+   "calib_mse": 0.03996914625167847,
+   "holdout_mse": 0.035374775528907776,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 41,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.005547783337533474,
+   "holdout_rel_mse": 0.005583766847848892,
+   "calib_mse": 0.009607335552573204,
+   "holdout_mse": 0.00941922515630722,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 41,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.006709898356348276,
+   "holdout_rel_mse": 0.006623722147196531,
+   "calib_mse": 0.011647345498204231,
+   "holdout_mse": 0.01139255240559578,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 41,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.0102361049503088,
+   "holdout_rel_mse": 0.010143664665520191,
+   "calib_mse": 0.08433622121810913,
+   "holdout_mse": 0.07899422943592072,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 42,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.006088870111852884,
+   "holdout_rel_mse": 0.006200333591550589,
+   "calib_mse": 0.018148984760046005,
+   "holdout_mse": 0.01793680712580681,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 42,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.012975409626960754,
+   "holdout_rel_mse": 0.012616030871868134,
+   "calib_mse": 0.05799540504813194,
+   "holdout_mse": 0.053780972957611084,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 42,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.00573881296440959,
+   "holdout_rel_mse": 0.005797136574983597,
+   "calib_mse": 0.010015084408223629,
+   "holdout_mse": 0.009839782491326332,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 42,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.006953616626560688,
+   "holdout_rel_mse": 0.006871440447866917,
+   "calib_mse": 0.01239460427314043,
+   "holdout_mse": 0.012107305228710175,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 42,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.010129159316420555,
+   "holdout_rel_mse": 0.010098688304424286,
+   "calib_mse": 0.09404906630516052,
+   "holdout_mse": 0.09034663438796997,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 43,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.005884950049221516,
+   "holdout_rel_mse": 0.006029956508427858,
+   "calib_mse": 0.024960394948720932,
+   "holdout_mse": 0.02485429123044014,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 43,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.018927399069070816,
+   "holdout_rel_mse": 0.018262412399053574,
+   "calib_mse": 0.11032232642173767,
+   "holdout_mse": 0.10408484935760498,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 43,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.005487492308020592,
+   "holdout_rel_mse": 0.005534301977604628,
+   "calib_mse": 0.009654417634010315,
+   "holdout_mse": 0.009488968178629875,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 43,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.006252666004002094,
+   "holdout_rel_mse": 0.006193222943693399,
+   "calib_mse": 0.012053631246089935,
+   "holdout_mse": 0.01200084201991558,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 43,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.010064860805869102,
+   "holdout_rel_mse": 0.007084984332323074,
+   "calib_mse": 0.11669424176216125,
+   "holdout_mse": 0.8067057132720947,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 44,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.007665677927434444,
+   "holdout_rel_mse": 0.0077685583382844925,
+   "calib_mse": 0.01972142979502678,
+   "holdout_mse": 0.019489435479044914,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 44,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.007054638583213091,
+   "holdout_rel_mse": 0.007300343830138445,
+   "calib_mse": 0.03844677656888962,
+   "holdout_mse": 0.03462528809905052,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 44,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.005475278943777084,
+   "holdout_rel_mse": 0.005497063975781202,
+   "calib_mse": 0.010089399293065071,
+   "holdout_mse": 0.00979672372341156,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 44,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.006112025585025549,
+   "holdout_rel_mse": 0.006031168159097433,
+   "calib_mse": 0.012675206176936626,
+   "holdout_mse": 0.012907619588077068,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 44,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.005559510551393032,
+   "holdout_rel_mse": 0.0011192765086889267,
+   "calib_mse": 0.17865416407585144,
+   "holdout_mse": 6.033559322357178,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 45,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.005554229021072388,
+   "holdout_rel_mse": 0.005728483200073242,
+   "calib_mse": 0.01744396798312664,
+   "holdout_mse": 0.017124677076935768,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 45,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.0035495851188898087,
+   "holdout_rel_mse": 0.0021419725380837917,
+   "calib_mse": 0.09239852428436279,
+   "holdout_mse": 0.09402911365032196,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 45,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.005272943060845137,
+   "holdout_rel_mse": 0.005397862754762173,
+   "calib_mse": 0.010341936722397804,
+   "holdout_mse": 0.010375902988016605,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 45,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.00587129732593894,
+   "holdout_rel_mse": 0.005922973155975342,
+   "calib_mse": 0.01304719876497984,
+   "holdout_mse": 0.012898800894618034,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 45,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.006990049500018358,
+   "holdout_rel_mse": 0.00715312734246254,
+   "calib_mse": 0.2526194453239441,
+   "holdout_mse": 0.2415248453617096,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 46,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.006822435185313225,
+   "holdout_rel_mse": 0.007009724620729685,
+   "calib_mse": 0.01785377785563469,
+   "holdout_mse": 0.01786993257701397,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 46,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.006061733700335026,
+   "holdout_rel_mse": 0.00605971273034811,
+   "calib_mse": 0.048920780420303345,
+   "holdout_mse": 0.04571022093296051,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 46,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.004997487645596266,
+   "holdout_rel_mse": 0.00508483499288559,
+   "calib_mse": 0.012085631489753723,
+   "holdout_mse": 0.012277936562895775,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 46,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.005739990621805191,
+   "holdout_rel_mse": 0.00576387345790863,
+   "calib_mse": 0.014925841242074966,
+   "holdout_mse": 0.014974020421504974,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 46,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.0040631783194839954,
+   "holdout_rel_mse": 0.004216160159558058,
+   "calib_mse": 0.4924144744873047,
+   "holdout_mse": 0.4628053605556488,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 47,
+   "name": "attention.wqkv",
+   "calib_rel_mse": 0.005555986426770687,
+   "holdout_rel_mse": 0.005694172345101833,
+   "calib_mse": 0.01793562062084675,
+   "holdout_mse": 0.018023869022727013,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 47,
+   "name": "attention.wo",
+   "calib_rel_mse": 0.008107309229671955,
+   "holdout_rel_mse": 0.007913087494671345,
+   "calib_mse": 0.07950939238071442,
+   "holdout_mse": 0.0736551284790039,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 47,
+   "name": "feed_forward.w1",
+   "calib_rel_mse": 0.004002979025244713,
+   "holdout_rel_mse": 0.004072550684213638,
+   "calib_mse": 0.016270944848656654,
+   "holdout_mse": 0.01668649911880493,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 47,
+   "name": "feed_forward.w3",
+   "calib_rel_mse": 0.0059065441600978374,
+   "holdout_rel_mse": 0.005771315656602383,
+   "calib_mse": 0.02040734887123108,
+   "holdout_mse": 0.02088586613535881,
+   "alpha": null,
+   "n_calib_rows": 512
+  },
+  {
+   "layer": 47,
+   "name": "feed_forward.w2",
+   "calib_rel_mse": 0.005676726810634136,
+   "holdout_rel_mse": 0.005791949108242989,
+   "calib_mse": 0.809588611125946,
+   "holdout_mse": 0.8535770773887634,
+   "alpha": null,
+   "n_calib_rows": 512
+  }
+ ]
+}

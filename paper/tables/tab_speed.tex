@@ -1,0 +1,12 @@
+\begin{tabular}{@{}lccccrc@{}}\toprule
+method & judge & $\alpha_{\text{blk}}$ & judge calls & pred.\ calls & s / image & speed-up \\\midrule
+AR (no drafter) & BF16 & -- & 576 & -- & 91.5 & 1.00$\times$ \\
+Exact SD & BF16 & 0.21 & 315.5 & 326.0 & 92.8 & 0.99$\times$ \\
+LANTERN $\delta{=}0.02$ & BF16 & 0.84 & 133.8 & 133.0 & 36.5 & 2.50$\times$ \\
+LANTERN $\delta{=}0.05$ & BF16 & 0.89 & 128.1 & 129.2 & \textbf{27.5} & \textbf{3.33$\times$} \\
+LANTERN $\delta{=}0.1$ & BF16 & 0.89 & 127.8 & 127.9 & 31.7 & 2.88$\times$ \\\midrule
+LANTERN $\delta{=}0.05$ & AWQ-4 & 0.89 & 128.5 & 129.3 & 38.9 & 2.35$\times$ \\
+LANTERN $\delta{=}0.05$ & GPTQ-4 & 0.89 & 128.2 & 129.2 & 39.4 & 2.32$\times$ \\
+\bottomrule\end{tabular}
+
+\vspace{2pt}{\footnotesize Peak memory: AR 5.3\,GB, LANTERN-BF16 5.0\,GB, LANTERN with a 4-bit judge 2.9\,GB. Exact/$\delta{=}0.02$/$0.1$: 8 images; $\delta{=}0.05$: 100 images.}

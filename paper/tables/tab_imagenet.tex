@@ -1,0 +1,19 @@
+\begin{tabular}{@{}lccccc@{}}\toprule
+& FID$\downarrow$ & IS$\uparrow$ & Prec.$\uparrow$ & Rec.$\uparrow$ & Top-1$\uparrow$ \\\midrule
+\multicolumn{6}{@{}l}{\emph{CFG 4, 10{,}000 images (A100, BF16)}} \\
+XXL BF16 (AR) & 8.56 & 436.6 & 0.89 & 0.51 & 96.7 \\
+XXL AWQ-4 (AR) & 7.94 & 444.6 & 0.89 & 0.51 & 96.5 \\
+XXL GPTQ-4 (AR) & 7.88 & 434.5 & 0.88 & 0.52 & 96.5 \\
+GPT-B (AR) & 11.96 & 295.6 & 0.91 & 0.37 & 90.0 \\
+\midrule\multicolumn{6}{@{}l}{\emph{CFG 4, 1{,}000 images, one per class}} \\
+XXL BF16 (AR) & 38.7 & 425.5 & 0.89 & 0.83 & 96.8 \\
+GPT-B (AR) & 39.7 & 290.8 & 0.90 & 0.76 & 90.8 \\
+LANTERN, BF16 judge & 39.2 & 364.6 & 0.93 & 0.80 & 94.4 \\
+LANTERN, AWQ-4 judge & 39.5 & 375.9 & 0.92 & 0.80 & 95.5 \\
+LANTERN, GPTQ-4 judge & 39.0 & 360.9 & 0.93 & 0.80 & 95.4 \\
+\midrule\multicolumn{6}{@{}l}{\emph{CFG 1.75, 1{,}000 images, one per class (T4, FP16)}} \\
+XXL BF16 (AR) & 38.9 & 255.8 & 0.82 & 0.81 & 87.5 \\
+XXL AWQ-4 (AR) & 40.4 & 218.7 & 0.79 & 0.80 & 86.2 \\
+GPT-B (AR) & 44.2 & 119.3 & 0.76 & 0.71 & 70.1 \\
+LANTERN, BF16 judge & 44.1 & 130.3 & 0.77 & 0.72 & 73.7 \\
+\bottomrule\end{tabular}

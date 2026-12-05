@@ -1,0 +1,288 @@
+2026-12-03 23:08:03  === run_experiments: stages=['refs', 'fidelity', 'sweep', 'timing', 'sweep_real', 'selfspec', 'quality', 'qmetrics'] smoke=False GPU=NVIDIA GeForce RTX 4060 Laptop GPU torch=2.5.1+cu121
+2026-12-03 23:08:03  --- stage refs ---
+2026-12-03 23:08:03  [refs] generating reference sequences with BF16 GPT-XXL
+2026-12-03 23:33:54  === run_experiments: stages=['refs', 'fidelity', 'sweep', 'timing', 'sweep_real', 'selfspec', 'quality', 'qmetrics'] smoke=False GPU=NVIDIA GeForce RTX 4060 Laptop GPU torch=2.5.1+cu121
+2026-12-03 23:33:54  --- stage refs ---
+2026-12-03 23:33:54  [refs] generating reference sequences with BF16 GPT-XXL
+2026-12-03 23:44:22  [refs]   eval: 32 sequences
+2026-12-03 23:46:44  [refs]   calib: 8 sequences
+2026-12-03 23:47:56  [refs]   holdout: 2 sequences
+2026-12-03 23:48:04  [refs]   cached teacher-forced logits: xxl
+2026-12-03 23:48:08  [refs]   cached teacher-forced logits: gptb
+2026-12-03 23:48:08  --- stage refs finished in 14.2 min ---
+2026-12-03 23:48:08  --- stage fidelity ---
+2026-12-03 23:48:16  [fidelity] reference: BF16 ppl 390.8 | GPT-B kl 1.4589
+2026-12-03 23:48:16  [fidelity] rtn4: quantising
+2026-12-03 23:48:41      quantised blocks 00-03 (rtn4, None) elapsed 1s  VRAM 3.32 GB
+2026-12-03 23:48:41      quantised blocks 04-07 (rtn4, None) elapsed 1s  VRAM 3.16 GB
+2026-12-03 23:48:42      quantised blocks 08-11 (rtn4, None) elapsed 2s  VRAM 2.99 GB
+2026-12-03 23:48:43      quantised blocks 12-15 (rtn4, None) elapsed 3s  VRAM 2.83 GB
+2026-12-03 23:48:44      quantised blocks 16-19 (rtn4, None) elapsed 4s  VRAM 2.67 GB
+2026-12-03 23:48:46      quantised blocks 20-23 (rtn4, None) elapsed 6s  VRAM 2.50 GB
+2026-12-03 23:48:47      quantised blocks 24-27 (rtn4, None) elapsed 7s  VRAM 2.34 GB
+2026-12-03 23:48:49      quantised blocks 28-31 (rtn4, None) elapsed 9s  VRAM 2.17 GB
+2026-12-03 23:48:51      quantised blocks 32-35 (rtn4, None) elapsed 11s  VRAM 2.01 GB
+2026-12-03 23:48:53      quantised blocks 36-39 (rtn4, None) elapsed 13s  VRAM 1.84 GB
+2026-12-03 23:48:55      quantised blocks 40-43 (rtn4, None) elapsed 15s  VRAM 1.68 GB
+2026-12-03 23:48:58      quantised blocks 44-47 (rtn4, None) elapsed 18s  VRAM 1.52 GB
+2026-12-03 23:49:09  [fidelity] rtn4: kl 0.2227 latentKL64 0.1233 top1 0.503 selfspec-alpha(L) 0.994 layer calib/holdout relMSE 0.0073/0.0073  (18s)
+2026-12-03 23:49:10  [fidelity] rtn3: quantising
+2026-12-03 23:49:33      quantised blocks 00-03 (rtn3, None) elapsed 0s  VRAM 3.32 GB
+2026-12-03 23:49:34      quantised blocks 04-07 (rtn3, None) elapsed 1s  VRAM 3.16 GB
+2026-12-03 23:49:35      quantised blocks 08-11 (rtn3, None) elapsed 2s  VRAM 3.00 GB
+2026-12-03 23:49:36      quantised blocks 12-15 (rtn3, None) elapsed 3s  VRAM 2.84 GB
+2026-12-03 23:49:37      quantised blocks 16-19 (rtn3, None) elapsed 4s  VRAM 2.67 GB
+2026-12-03 23:49:38      quantised blocks 20-23 (rtn3, None) elapsed 5s  VRAM 2.51 GB
+2026-12-03 23:49:40      quantised blocks 24-27 (rtn3, None) elapsed 7s  VRAM 2.35 GB
+2026-12-03 23:49:41      quantised blocks 28-31 (rtn3, None) elapsed 9s  VRAM 2.18 GB
+2026-12-03 23:49:43      quantised blocks 32-35 (rtn3, None) elapsed 11s  VRAM 2.02 GB
+2026-12-03 23:49:46      quantised blocks 36-39 (rtn3, None) elapsed 13s  VRAM 1.85 GB
+2026-12-03 23:49:48      quantised blocks 40-43 (rtn3, None) elapsed 15s  VRAM 1.69 GB
+2026-12-03 23:49:51      quantised blocks 44-47 (rtn3, None) elapsed 18s  VRAM 1.53 GB
+2026-12-03 23:50:02  [fidelity] rtn3: kl 1.0515 latentKL64 0.5896 top1 0.203 selfspec-alpha(L) 0.959 layer calib/holdout relMSE 0.0327/0.0326  (18s)
+2026-12-03 23:50:02  [fidelity] awq4_prefix64: quantising
+2026-12-03 23:50:27      quantised blocks 00-03 (awq4, prefix64) elapsed 1s  VRAM 3.33 GB
+2026-12-03 23:50:29      quantised blocks 04-07 (awq4, prefix64) elapsed 3s  VRAM 3.17 GB
+2026-12-03 23:50:30      quantised blocks 08-11 (awq4, prefix64) elapsed 5s  VRAM 3.00 GB
+2026-12-03 23:50:32      quantised blocks 12-15 (awq4, prefix64) elapsed 6s  VRAM 2.84 GB
+2026-12-03 23:50:34      quantised blocks 16-19 (awq4, prefix64) elapsed 8s  VRAM 2.68 GB
+2026-12-03 23:50:35      quantised blocks 20-23 (awq4, prefix64) elapsed 10s  VRAM 2.51 GB
+2026-12-03 23:50:37      quantised blocks 24-27 (awq4, prefix64) elapsed 12s  VRAM 2.35 GB
+2026-12-03 23:50:40      quantised blocks 28-31 (awq4, prefix64) elapsed 14s  VRAM 2.18 GB
+2026-12-03 23:50:42      quantised blocks 32-35 (awq4, prefix64) elapsed 16s  VRAM 2.02 GB
+2026-12-03 23:50:44      quantised blocks 36-39 (awq4, prefix64) elapsed 18s  VRAM 1.86 GB
+2026-12-03 23:50:47      quantised blocks 40-43 (awq4, prefix64) elapsed 21s  VRAM 1.70 GB
+2026-12-03 23:50:49      quantised blocks 44-47 (awq4, prefix64) elapsed 23s  VRAM 1.54 GB
+2026-12-03 23:51:00  [fidelity] awq4_prefix64: kl 0.1575 latentKL64 0.0867 top1 0.554 selfspec-alpha(L) 0.997 layer calib/holdout relMSE 0.0055/0.0070  (23s)
+2026-12-03 23:51:00  [fidelity] awq4_random512: quantising
+2026-12-03 23:51:25      quantised blocks 00-03 (awq4, random512) elapsed 1s  VRAM 3.32 GB
+2026-12-03 23:51:26      quantised blocks 04-07 (awq4, random512) elapsed 3s  VRAM 3.16 GB
+2026-12-03 23:51:28      quantised blocks 08-11 (awq4, random512) elapsed 5s  VRAM 3.00 GB
+2026-12-03 23:51:30      quantised blocks 12-15 (awq4, random512) elapsed 7s  VRAM 2.84 GB
+2026-12-03 23:51:33      quantised blocks 16-19 (awq4, random512) elapsed 10s  VRAM 2.67 GB
+2026-12-03 23:51:35      quantised blocks 20-23 (awq4, random512) elapsed 12s  VRAM 2.51 GB
+2026-12-03 23:51:38      quantised blocks 24-27 (awq4, random512) elapsed 15s  VRAM 2.35 GB
+2026-12-03 23:51:41      quantised blocks 28-31 (awq4, random512) elapsed 18s  VRAM 2.18 GB
+2026-12-03 23:51:44      quantised blocks 32-35 (awq4, random512) elapsed 21s  VRAM 2.02 GB
+2026-12-03 23:51:48      quantised blocks 36-39 (awq4, random512) elapsed 25s  VRAM 1.86 GB
+2026-12-03 23:51:51      quantised blocks 40-43 (awq4, random512) elapsed 28s  VRAM 1.69 GB
+2026-12-03 23:51:55      quantised blocks 44-47 (awq4, random512) elapsed 32s  VRAM 1.53 GB
+2026-12-03 23:52:06  [fidelity] awq4_random512: kl 0.1595 latentKL64 0.0877 top1 0.553 selfspec-alpha(L) 0.997 layer calib/holdout relMSE 0.0062/0.0065  (32s)
+2026-12-03 23:52:06  [fidelity] awq4_full: quantising
+2026-12-03 23:52:29      quantised blocks 00-03 (awq4, full) elapsed 1s  VRAM 3.32 GB
+2026-12-03 23:52:31      quantised blocks 04-07 (awq4, full) elapsed 3s  VRAM 3.16 GB
+2026-12-03 23:52:33      quantised blocks 08-11 (awq4, full) elapsed 5s  VRAM 3.00 GB
+2026-12-03 23:52:35      quantised blocks 12-15 (awq4, full) elapsed 7s  VRAM 2.84 GB
+2026-12-03 23:52:37      quantised blocks 16-19 (awq4, full) elapsed 9s  VRAM 2.67 GB
+2026-12-03 23:52:40      quantised blocks 20-23 (awq4, full) elapsed 12s  VRAM 2.51 GB
+2026-12-03 23:52:42      quantised blocks 24-27 (awq4, full) elapsed 14s  VRAM 2.35 GB
+2026-12-03 23:52:45      quantised blocks 28-31 (awq4, full) elapsed 17s  VRAM 2.18 GB
+2026-12-03 23:52:48      quantised blocks 32-35 (awq4, full) elapsed 20s  VRAM 2.02 GB
+2026-12-03 23:52:52      quantised blocks 36-39 (awq4, full) elapsed 24s  VRAM 1.86 GB
+2026-12-03 23:52:55      quantised blocks 40-43 (awq4, full) elapsed 27s  VRAM 1.70 GB
+2026-12-03 23:52:59      quantised blocks 44-47 (awq4, full) elapsed 31s  VRAM 1.53 GB
+2026-12-03 23:53:10  [fidelity] awq4_full: kl 0.1564 latentKL64 0.0859 top1 0.556 selfspec-alpha(L) 0.996 layer calib/holdout relMSE 0.0061/0.0063  (31s)
+2026-12-03 23:53:10  [fidelity] gptq4_prefix64: quantising
+2026-12-03 23:53:56      quantised blocks 00-03 (gptq4, prefix64) elapsed 25s  VRAM 3.46 GB
+2026-12-03 23:54:22      quantised blocks 04-07 (gptq4, prefix64) elapsed 50s  VRAM 3.30 GB
+2026-12-03 23:54:47      quantised blocks 08-11 (gptq4, prefix64) elapsed 75s  VRAM 3.14 GB
+2026-12-03 23:55:15      quantised blocks 12-15 (gptq4, prefix64) elapsed 103s  VRAM 2.97 GB
+2026-12-03 23:55:39      quantised blocks 16-19 (gptq4, prefix64) elapsed 127s  VRAM 2.80 GB
+2026-12-03 23:56:04      quantised blocks 20-23 (gptq4, prefix64) elapsed 153s  VRAM 2.64 GB
+2026-12-03 23:56:31      quantised blocks 24-27 (gptq4, prefix64) elapsed 180s  VRAM 2.47 GB
+2026-12-03 23:56:55      quantised blocks 28-31 (gptq4, prefix64) elapsed 204s  VRAM 2.31 GB
+2026-12-03 23:57:21      quantised blocks 32-35 (gptq4, prefix64) elapsed 230s  VRAM 2.15 GB
+2026-12-03 23:57:48      quantised blocks 36-39 (gptq4, prefix64) elapsed 257s  VRAM 1.99 GB
+2026-12-03 23:58:19      quantised blocks 40-43 (gptq4, prefix64) elapsed 287s  VRAM 1.83 GB
+2026-12-03 23:58:46      quantised blocks 44-47 (gptq4, prefix64) elapsed 315s  VRAM 1.66 GB
+2026-12-03 23:58:57  [fidelity] gptq4_prefix64: kl 0.3018 latentKL64 0.1674 top1 0.447 selfspec-alpha(L) 0.993 layer calib/holdout relMSE 0.0004/0.0114  (315s)
+2026-12-03 23:58:57  [fidelity] gptq4_random512: quantising
+2026-12-03 23:59:48      quantised blocks 00-03 (gptq4, random512) elapsed 27s  VRAM 3.46 GB
+2026-12-04 00:00:15      quantised blocks 04-07 (gptq4, random512) elapsed 55s  VRAM 3.30 GB
+2026-12-04 00:00:43      quantised blocks 08-11 (gptq4, random512) elapsed 82s  VRAM 3.14 GB
+2026-12-04 00:01:11      quantised blocks 12-15 (gptq4, random512) elapsed 110s  VRAM 2.97 GB
+2026-12-04 00:01:39      quantised blocks 16-19 (gptq4, random512) elapsed 138s  VRAM 2.80 GB
+2026-12-04 00:02:06      quantised blocks 20-23 (gptq4, random512) elapsed 165s  VRAM 2.64 GB
+2026-12-04 00:02:30      quantised blocks 24-27 (gptq4, random512) elapsed 189s  VRAM 2.48 GB
+2026-12-04 00:02:57      quantised blocks 28-31 (gptq4, random512) elapsed 216s  VRAM 2.32 GB
+2026-12-04 00:03:28      quantised blocks 32-35 (gptq4, random512) elapsed 247s  VRAM 2.15 GB
+2026-12-04 00:04:01      quantised blocks 36-39 (gptq4, random512) elapsed 281s  VRAM 1.99 GB
+2026-12-04 00:04:29      quantised blocks 40-43 (gptq4, random512) elapsed 308s  VRAM 1.83 GB
+2026-12-04 00:04:56      quantised blocks 44-47 (gptq4, random512) elapsed 335s  VRAM 1.67 GB
+2026-12-04 00:05:07  [fidelity] gptq4_random512: kl 0.2693 latentKL64 0.1486 top1 0.471 selfspec-alpha(L) 0.993 layer calib/holdout relMSE 0.0006/0.0136  (335s)
+2026-12-04 00:05:07  [fidelity] gptq4_full: quantising
+2026-12-04 00:05:52      quantised blocks 00-03 (gptq4, full) elapsed 23s  VRAM 3.46 GB
+2026-12-04 00:06:16      quantised blocks 04-07 (gptq4, full) elapsed 47s  VRAM 3.30 GB
+2026-12-04 00:06:40      quantised blocks 08-11 (gptq4, full) elapsed 71s  VRAM 3.14 GB
+2026-12-04 00:07:05      quantised blocks 12-15 (gptq4, full) elapsed 95s  VRAM 2.97 GB
+2026-12-04 00:07:38      quantised blocks 16-19 (gptq4, full) elapsed 129s  VRAM 2.80 GB
+2026-12-04 00:08:08      quantised blocks 20-23 (gptq4, full) elapsed 159s  VRAM 2.64 GB
+2026-12-04 00:08:32      quantised blocks 24-27 (gptq4, full) elapsed 183s  VRAM 2.48 GB
+2026-12-04 00:08:57      quantised blocks 28-31 (gptq4, full) elapsed 208s  VRAM 2.31 GB
+2026-12-04 00:09:23      quantised blocks 32-35 (gptq4, full) elapsed 233s  VRAM 2.15 GB
+2026-12-04 00:09:50      quantised blocks 36-39 (gptq4, full) elapsed 261s  VRAM 1.99 GB
+2026-12-04 00:10:16      quantised blocks 40-43 (gptq4, full) elapsed 287s  VRAM 1.83 GB
+2026-12-04 00:10:42      quantised blocks 44-47 (gptq4, full) elapsed 313s  VRAM 1.66 GB
+2026-12-04 00:10:53  [fidelity] gptq4_full: kl 0.2215 latentKL64 0.1224 top1 0.495 selfspec-alpha(L) 0.995 layer calib/holdout relMSE 0.0021/0.0088  (313s)
+2026-12-04 00:10:53  [fidelity] gptq4_prefix64_ao: quantising
+2026-12-04 00:11:39      quantised blocks 00-03 (gptq4, prefix64) elapsed 24s  VRAM 3.46 GB
+2026-12-04 00:12:05      quantised blocks 04-07 (gptq4, prefix64) elapsed 50s  VRAM 3.30 GB
+2026-12-04 00:12:28      quantised blocks 08-11 (gptq4, prefix64) elapsed 73s  VRAM 3.14 GB
+2026-12-04 00:12:56      quantised blocks 12-15 (gptq4, prefix64) elapsed 101s  VRAM 2.97 GB
+2026-12-04 00:13:21      quantised blocks 16-19 (gptq4, prefix64) elapsed 126s  VRAM 2.81 GB
+2026-12-04 00:14:04      quantised blocks 20-23 (gptq4, prefix64) elapsed 169s  VRAM 2.64 GB
+2026-12-04 00:14:35      quantised blocks 24-27 (gptq4, prefix64) elapsed 200s  VRAM 2.48 GB
+2026-12-04 00:15:03      quantised blocks 28-31 (gptq4, prefix64) elapsed 228s  VRAM 2.32 GB
+2026-12-04 00:15:32      quantised blocks 32-35 (gptq4, prefix64) elapsed 257s  VRAM 2.16 GB
+2026-12-04 00:16:00      quantised blocks 36-39 (gptq4, prefix64) elapsed 285s  VRAM 1.99 GB
+2026-12-04 00:16:33      quantised blocks 40-43 (gptq4, prefix64) elapsed 318s  VRAM 1.83 GB
+2026-12-04 00:17:00      quantised blocks 44-47 (gptq4, prefix64) elapsed 345s  VRAM 1.67 GB
+2026-12-04 00:17:12  [fidelity] gptq4_prefix64_ao: kl 0.5114 latentKL64 0.2850 top1 0.357 selfspec-alpha(L) 0.985 layer calib/holdout relMSE 0.0002/0.0227  (345s)
+2026-12-04 00:17:13  [fidelity] awq3_prefix64: quantising
+2026-12-04 00:18:10      quantised blocks 00-03 (awq3, prefix64) elapsed 26s  VRAM 3.33 GB
+2026-12-04 00:18:34      quantised blocks 04-07 (awq3, prefix64) elapsed 50s  VRAM 3.17 GB
+2026-12-04 00:18:52      quantised blocks 08-11 (awq3, prefix64) elapsed 69s  VRAM 3.00 GB
+2026-12-04 00:19:03      quantised blocks 12-15 (awq3, prefix64) elapsed 79s  VRAM 2.84 GB
+2026-12-04 00:19:09      quantised blocks 16-19 (awq3, prefix64) elapsed 85s  VRAM 2.68 GB
+2026-12-04 00:19:14      quantised blocks 20-23 (awq3, prefix64) elapsed 90s  VRAM 2.52 GB
+2026-12-04 00:19:19      quantised blocks 24-27 (awq3, prefix64) elapsed 95s  VRAM 2.35 GB
+2026-12-04 00:19:33      quantised blocks 28-31 (awq3, prefix64) elapsed 109s  VRAM 2.19 GB
+2026-12-04 00:19:50      quantised blocks 32-35 (awq3, prefix64) elapsed 127s  VRAM 2.03 GB
+2026-12-04 00:21:07      quantised blocks 36-39 (awq3, prefix64) elapsed 203s  VRAM 1.86 GB
+2026-12-04 00:24:19      quantised blocks 40-43 (awq3, prefix64) elapsed 395s  VRAM 1.70 GB
+2026-12-04 00:29:54      quantised blocks 44-47 (awq3, prefix64) elapsed 730s  VRAM 1.53 GB
+2026-12-04 00:30:52  [fidelity] awq3_prefix64: kl 0.7194 latentKL64 0.4000 top1 0.282 selfspec-alpha(L) 0.977 layer calib/holdout relMSE 0.0249/0.0317  (730s)
+2026-12-04 00:30:53  [fidelity] awq3_full: quantising
+2026-12-04 00:31:26      quantised blocks 00-03 (awq3, full) elapsed 2s  VRAM 3.32 GB
+2026-12-04 00:31:28      quantised blocks 04-07 (awq3, full) elapsed 4s  VRAM 3.16 GB
+2026-12-04 00:31:30      quantised blocks 08-11 (awq3, full) elapsed 5s  VRAM 3.00 GB
+2026-12-04 00:31:32      quantised blocks 12-15 (awq3, full) elapsed 8s  VRAM 2.84 GB
+2026-12-04 00:31:35      quantised blocks 16-19 (awq3, full) elapsed 10s  VRAM 2.68 GB
+2026-12-04 00:31:37      quantised blocks 20-23 (awq3, full) elapsed 13s  VRAM 2.51 GB
+2026-12-04 00:31:40      quantised blocks 24-27 (awq3, full) elapsed 15s  VRAM 2.35 GB
+2026-12-04 00:31:43      quantised blocks 28-31 (awq3, full) elapsed 18s  VRAM 2.19 GB
+2026-12-04 00:31:46      quantised blocks 32-35 (awq3, full) elapsed 21s  VRAM 2.02 GB
+2026-12-04 00:31:49      quantised blocks 36-39 (awq3, full) elapsed 25s  VRAM 1.86 GB
+2026-12-04 00:31:53      quantised blocks 40-43 (awq3, full) elapsed 29s  VRAM 1.69 GB
+2026-12-04 00:31:57      quantised blocks 44-47 (awq3, full) elapsed 33s  VRAM 1.53 GB
+2026-12-04 00:32:11  [fidelity] awq3_full: kl 0.7541 latentKL64 0.4198 top1 0.263 selfspec-alpha(L) 0.976 layer calib/holdout relMSE 0.0278/0.0284  (33s)
+2026-12-04 00:32:11  [fidelity] gptq3_prefix64: quantising
+2026-12-04 00:33:09      quantised blocks 00-03 (gptq3, prefix64) elapsed 29s  VRAM 3.46 GB
+2026-12-04 00:33:40      quantised blocks 04-07 (gptq3, prefix64) elapsed 60s  VRAM 3.30 GB
+2026-12-04 00:34:19      quantised blocks 08-11 (gptq3, prefix64) elapsed 99s  VRAM 3.13 GB
+2026-12-04 00:34:51      quantised blocks 12-15 (gptq3, prefix64) elapsed 131s  VRAM 2.97 GB
+2026-12-04 00:35:22      quantised blocks 16-19 (gptq3, prefix64) elapsed 161s  VRAM 2.80 GB
+2026-12-04 00:36:08      quantised blocks 20-23 (gptq3, prefix64) elapsed 207s  VRAM 2.64 GB
+2026-12-04 00:36:53      quantised blocks 24-27 (gptq3, prefix64) elapsed 253s  VRAM 2.47 GB
+2026-12-04 00:37:21      quantised blocks 28-31 (gptq3, prefix64) elapsed 281s  VRAM 2.31 GB
+2026-12-04 00:37:53      quantised blocks 32-35 (gptq3, prefix64) elapsed 312s  VRAM 2.14 GB
+2026-12-04 00:38:25      quantised blocks 36-39 (gptq3, prefix64) elapsed 344s  VRAM 1.98 GB
+2026-12-04 00:38:54      quantised blocks 40-43 (gptq3, prefix64) elapsed 373s  VRAM 1.81 GB
+2026-12-04 00:39:25      quantised blocks 44-47 (gptq3, prefix64) elapsed 404s  VRAM 1.65 GB
+2026-12-04 00:39:38  [fidelity] gptq3_prefix64: kl 1.0454 latentKL64 0.5832 top1 0.204 selfspec-alpha(L) 0.964 layer calib/holdout relMSE 0.0019/0.0508  (404s)
+2026-12-04 00:39:39  [fidelity] gptq3_full: quantising
+2026-12-04 00:41:19      quantised blocks 00-03 (gptq3, full) elapsed 66s  VRAM 3.46 GB
+2026-12-04 00:42:44      quantised blocks 04-07 (gptq3, full) elapsed 152s  VRAM 3.30 GB
+2026-12-04 00:44:27      quantised blocks 08-11 (gptq3, full) elapsed 254s  VRAM 3.14 GB
+2026-12-04 00:46:26      quantised blocks 12-15 (gptq3, full) elapsed 373s  VRAM 2.97 GB
+2026-12-04 00:47:13      quantised blocks 16-19 (gptq3, full) elapsed 421s  VRAM 2.80 GB
+2026-12-04 00:47:39      quantised blocks 20-23 (gptq3, full) elapsed 447s  VRAM 2.64 GB
+2026-12-04 00:48:10      quantised blocks 24-27 (gptq3, full) elapsed 478s  VRAM 2.48 GB
+2026-12-04 00:48:40      quantised blocks 28-31 (gptq3, full) elapsed 507s  VRAM 2.31 GB
+2026-12-04 00:49:12      quantised blocks 32-35 (gptq3, full) elapsed 540s  VRAM 2.15 GB
+2026-12-04 00:49:47      quantised blocks 36-39 (gptq3, full) elapsed 575s  VRAM 1.99 GB
+2026-12-04 00:50:14      quantised blocks 40-43 (gptq3, full) elapsed 602s  VRAM 1.83 GB
+2026-12-04 00:50:42      quantised blocks 44-47 (gptq3, full) elapsed 630s  VRAM 1.66 GB
+2026-12-04 00:50:55  [fidelity] gptq3_full: kl 0.9145 latentKL64 0.5101 top1 0.232 selfspec-alpha(L) 0.969 layer calib/holdout relMSE 0.0103/0.0393  (630s)
+2026-12-04 00:50:55  --- stage fidelity finished in 62.8 min ---
+2026-12-04 00:50:55  --- stage sweep ---
+2026-12-04 00:51:01  [sweep] K=1: d=0.0: a=0.445/tv=0.000/latTV64=0.000  d=0.005: a=0.445/tv=0.000/latTV64=0.000  d=0.01: a=0.445/tv=0.000/latTV64=0.000  d=0.02: a=0.445/tv=0.000/latTV64=0.000  d=0.05: a=0.445/tv=0.000/latTV64=0.000  d=0.1: a=0.445/tv=0.000/latTV64=0.000  d=0.2: a=0.445/tv=0.000/latTV64=0.000  d=0.5: a=0.445/tv=0.000/latTV64=0.000  d=1.0: a=0.445/tv=0.000/latTV64=0.000
+2026-12-04 00:51:08  [sweep] K=4: d=0.0: a=0.445/tv=0.000/latTV64=0.000  d=0.005: a=0.671/tv=0.227/latTV64=0.158  d=0.01: a=0.679/tv=0.235/latTV64=0.164  d=0.02: a=0.684/tv=0.239/latTV64=0.166  d=0.05: a=0.686/tv=0.241/latTV64=0.168  d=0.1: a=0.687/tv=0.242/latTV64=0.168  d=0.2: a=0.687/tv=0.242/latTV64=0.168  d=0.5: a=0.687/tv=0.242/latTV64=0.168  d=1.0: a=0.687/tv=0.242/latTV64=0.168
+2026-12-04 00:51:14  [sweep] K=16: d=0.0: a=0.445/tv=0.000/latTV64=0.000  d=0.005: a=0.828/tv=0.383/latTV64=0.282  d=0.01: a=0.851/tv=0.406/latTV64=0.298  d=0.02: a=0.866/tv=0.421/latTV64=0.308  d=0.05: a=0.875/tv=0.431/latTV64=0.315  d=0.1: a=0.878/tv=0.433/latTV64=0.317  d=0.2: a=0.879/tv=0.434/latTV64=0.317  d=0.5: a=0.879/tv=0.435/latTV64=0.318  d=1.0: a=0.879/tv=0.435/latTV64=0.318
+2026-12-04 00:51:20  [sweep] K=64: d=0.0: a=0.445/tv=0.000/latTV64=0.000  d=0.005: a=0.881/tv=0.436/latTV64=0.330  d=0.01: a=0.911/tv=0.466/latTV64=0.351  d=0.02: a=0.931/tv=0.486/latTV64=0.366  d=0.05: a=0.946/tv=0.501/latTV64=0.376  d=0.1: a=0.951/tv=0.506/latTV64=0.380  d=0.2: a=0.953/tv=0.508/latTV64=0.381  d=0.5: a=0.953/tv=0.509/latTV64=0.382  d=1.0: a=0.953/tv=0.509/latTV64=0.382
+2026-12-04 00:51:27  [sweep] K=256: d=0.0: a=0.445/tv=0.000/latTV64=0.000  d=0.005: a=0.903/tv=0.458/latTV64=0.350  d=0.01: a=0.935/tv=0.491/latTV64=0.374  d=0.02: a=0.957/tv=0.513/latTV64=0.390  d=0.05: a=0.974/tv=0.529/latTV64=0.402  d=0.1: a=0.980/tv=0.535/latTV64=0.406  d=0.2: a=0.982/tv=0.537/latTV64=0.408  d=0.5: a=0.983/tv=0.538/latTV64=0.409  d=1.0: a=0.983/tv=0.538/latTV64=0.409
+2026-12-04 00:51:27  [sweep] drafter alone vs judge: {'tv_out': 0.5553367137908936, 'tv_latent16': 0.4640692435204983, 'tv_latent64': 0.42528830375522375}
+2026-12-04 00:51:27  --- stage sweep finished in 0.5 min ---
+2026-12-04 00:51:27  --- stage timing ---
+2026-12-04 00:52:50      quantised blocks 00-03 (awq4, full) elapsed 2s  VRAM 3.27 GB
+2026-12-04 00:52:51      quantised blocks 04-07 (awq4, full) elapsed 3s  VRAM 3.11 GB
+2026-12-04 00:52:53      quantised blocks 08-11 (awq4, full) elapsed 5s  VRAM 2.95 GB
+2026-12-04 00:52:55      quantised blocks 12-15 (awq4, full) elapsed 7s  VRAM 2.79 GB
+2026-12-04 00:52:57      quantised blocks 16-19 (awq4, full) elapsed 9s  VRAM 2.62 GB
+2026-12-04 00:53:00      quantised blocks 20-23 (awq4, full) elapsed 12s  VRAM 2.46 GB
+2026-12-04 00:53:03      quantised blocks 24-27 (awq4, full) elapsed 15s  VRAM 2.30 GB
+2026-12-04 00:53:06      quantised blocks 28-31 (awq4, full) elapsed 18s  VRAM 2.14 GB
+2026-12-04 00:53:09      quantised blocks 32-35 (awq4, full) elapsed 21s  VRAM 1.97 GB
+2026-12-04 00:53:12      quantised blocks 36-39 (awq4, full) elapsed 25s  VRAM 1.81 GB
+2026-12-04 00:53:16      quantised blocks 40-43 (awq4, full) elapsed 28s  VRAM 1.65 GB
+2026-12-04 00:53:20      quantised blocks 44-47 (awq4, full) elapsed 32s  VRAM 1.49 GB
+2026-12-04 00:53:39  [timing] {'gptb_bf16': {'k1_ms': 34.592249999604974, 'k5_ms': 31.08250000013868, 'weight_gb': 0.221776896}, 'xxl_bf16': {'k1_ms': 122.44844999986526, 'k5_ms': 120.2840500000093, 'weight_gb': 2.821945344}, 'xxl_w4': {'k1_ms': 198.30799999954252, 'k5_ms': 209.70484999952532, 'weight_gb': 0.816347136}, 'gpu': 'NVIDIA GeForce RTX 4060 Laptop GPU'}
+2026-12-04 00:53:39  --- stage timing finished in 2.2 min ---
+2026-12-04 00:53:39  --- stage sweep_real ---
+2026-12-04 01:06:22  [sweep_real] AR batch-1: 91.5s/img
+2026-12-04 01:18:45  [sweep_real] delta=0.0: {'alpha': 0.21141092448438392, 'target_calls': 315.5, 'draft_calls': 1276.375, 'time_s': 92.77952667500028, 'n': 8}
+2026-12-04 01:23:37  [sweep_real] delta=0.02: {'alpha': 0.8426229104233538, 'target_calls': 133.75, 'draft_calls': 632.375, 'time_s': 36.535257375000015, 'n': 8}
+2026-12-04 01:27:51  [sweep_real] delta=0.1: {'alpha': 0.8891131666668413, 'target_calls': 127.75, 'draft_calls': 613.375, 'time_s': 31.748191312500012, 'n': 8}
+2026-12-04 01:32:53  [sweep_real] delta=0.2: {'alpha': 0.8949725485365289, 'target_calls': 127.125, 'draft_calls': 610.75, 'time_s': 37.78202712500001, 'n': 8}
+2026-12-04 01:32:54  --- stage sweep_real finished in 39.2 min ---
+2026-12-04 01:32:54  --- stage selfspec ---
+2026-12-04 01:33:26      quantised blocks 00-03 (awq4, full) elapsed 2s  VRAM 3.27 GB
+2026-12-04 01:33:28      quantised blocks 04-07 (awq4, full) elapsed 3s  VRAM 3.11 GB
+2026-12-04 01:33:30      quantised blocks 08-11 (awq4, full) elapsed 5s  VRAM 2.95 GB
+2026-12-04 01:33:32      quantised blocks 12-15 (awq4, full) elapsed 7s  VRAM 2.79 GB
+2026-12-04 01:33:34      quantised blocks 16-19 (awq4, full) elapsed 10s  VRAM 2.62 GB
+2026-12-04 01:33:37      quantised blocks 20-23 (awq4, full) elapsed 12s  VRAM 2.46 GB
+2026-12-04 01:33:40      quantised blocks 24-27 (awq4, full) elapsed 15s  VRAM 2.30 GB
+2026-12-04 01:33:43      quantised blocks 28-31 (awq4, full) elapsed 18s  VRAM 2.14 GB
+2026-12-04 01:33:47      quantised blocks 32-35 (awq4, full) elapsed 22s  VRAM 1.97 GB
+2026-12-04 01:33:55      quantised blocks 36-39 (awq4, full) elapsed 31s  VRAM 1.81 GB
+2026-12-04 01:34:09      quantised blocks 40-43 (awq4, full) elapsed 45s  VRAM 1.65 GB
+2026-12-04 01:34:25      quantised blocks 44-47 (awq4, full) elapsed 60s  VRAM 1.49 GB
+2026-12-04 01:57:46  [selfspec] delta=0.0: {'alpha': 0.6460580549356527, 'target_calls': 161.75, 'draft_calls': 721.0, 'time_s': 342.5412140999997, 'n': 4}
+2026-12-04 02:08:35  [selfspec] delta=0.05: {'alpha': 0.9940697847620465, 'target_calls': 116.75, 'draft_calls': 578.0, 'time_s': 162.25379277500042, 'n': 4}
+2026-12-04 02:08:35  --- stage selfspec finished in 35.7 min ---
+2026-12-04 02:08:35  --- stage quality ---
+2026-12-04 02:18:18  [quality] gptb_ar: 100 images, 5.3s/img (batched x4)
+2026-12-04 02:47:13  [quality] xxl_bf16_ar: 100 images, 16.6s/img (batched x4)
+2026-12-04 03:14:27  [quality] xxl_bf16_ar_seedB: 100 images, 15.9s/img (batched x4)
+2026-12-04 04:01:03  [quality] lantern_bf16: 100 images, {'alpha': 0.8883343882137781, 'target_calls': 128.13, 'draft_calls': 613.51, 'time_s': 27.490466863999973, 'n': 100}
+2026-12-04 04:01:27      quantised blocks 00-03 (awq4, full) elapsed 1s  VRAM 3.55 GB
+2026-12-04 04:01:29      quantised blocks 04-07 (awq4, full) elapsed 3s  VRAM 3.39 GB
+2026-12-04 04:01:31      quantised blocks 08-11 (awq4, full) elapsed 5s  VRAM 3.22 GB
+2026-12-04 04:01:33      quantised blocks 12-15 (awq4, full) elapsed 7s  VRAM 3.06 GB
+2026-12-04 04:01:35      quantised blocks 16-19 (awq4, full) elapsed 9s  VRAM 2.90 GB
+2026-12-04 04:01:37      quantised blocks 20-23 (awq4, full) elapsed 11s  VRAM 2.73 GB
+2026-12-04 04:01:39      quantised blocks 24-27 (awq4, full) elapsed 14s  VRAM 2.57 GB
+2026-12-04 04:01:42      quantised blocks 28-31 (awq4, full) elapsed 16s  VRAM 2.41 GB
+2026-12-04 04:01:45      quantised blocks 32-35 (awq4, full) elapsed 19s  VRAM 2.24 GB
+2026-12-04 04:01:48      quantised blocks 36-39 (awq4, full) elapsed 22s  VRAM 2.08 GB
+2026-12-04 04:01:51      quantised blocks 40-43 (awq4, full) elapsed 26s  VRAM 1.91 GB
+2026-12-04 04:01:55      quantised blocks 44-47 (awq4, full) elapsed 29s  VRAM 1.75 GB
+2026-12-04 04:47:53  [quality] xxl_awq4_ar: 100 images, 27.1s/img (batched x4)
+2026-12-04 05:53:18  [quality] lantern_awq4: 100 images, {'alpha': 0.8854830655708217, 'target_calls': 128.48, 'draft_calls': 614.65, 'time_s': 38.86126735200007, 'n': 100}
+2026-12-04 05:54:06      quantised blocks 00-03 (gptq4, full) elapsed 25s  VRAM 3.69 GB
+2026-12-04 05:54:31      quantised blocks 04-07 (gptq4, full) elapsed 50s  VRAM 3.52 GB
+2026-12-04 05:54:55      quantised blocks 08-11 (gptq4, full) elapsed 74s  VRAM 3.36 GB
+2026-12-04 05:55:20      quantised blocks 12-15 (gptq4, full) elapsed 99s  VRAM 3.20 GB
+2026-12-04 05:55:44      quantised blocks 16-19 (gptq4, full) elapsed 123s  VRAM 3.03 GB
+2026-12-04 05:56:08      quantised blocks 20-23 (gptq4, full) elapsed 147s  VRAM 2.86 GB
+2026-12-04 05:56:32      quantised blocks 24-27 (gptq4, full) elapsed 171s  VRAM 2.69 GB
+2026-12-04 05:56:58      quantised blocks 28-31 (gptq4, full) elapsed 197s  VRAM 2.53 GB
+2026-12-04 05:57:24      quantised blocks 32-35 (gptq4, full) elapsed 223s  VRAM 2.37 GB
+2026-12-04 05:57:49      quantised blocks 36-39 (gptq4, full) elapsed 248s  VRAM 2.21 GB
+2026-12-04 05:58:16      quantised blocks 40-43 (gptq4, full) elapsed 275s  VRAM 2.05 GB
+2026-12-04 05:58:43      quantised blocks 44-47 (gptq4, full) elapsed 302s  VRAM 1.88 GB
+2026-12-04 06:43:05  [quality] xxl_gptq4_ar: 100 images, 26.2s/img (batched x4)
+2026-12-04 07:49:25  [quality] lantern_gptq4: 100 images, {'alpha': 0.88873946612385, 'target_calls': 128.17, 'draft_calls': 613.15, 'time_s': 39.4182424939999, 'n': 100}
+2026-12-04 07:49:26  --- stage quality finished in 340.8 min ---
+2026-12-04 07:49:26  --- stage qmetrics ---
+2026-12-04 07:49:42  [qmetrics] xxl_bf16_ar: {'n': 100, 'top1': 99.0, 'top5': 100.0, 'IS': 9.043130874633789, 'IS_std': 0.2980065643787384, 'time_s': 16.631385537999957, 'peak_vram_gb': 5.295804928, 'weight_gb': None}
+2026-12-04 07:49:49  [qmetrics] xxl_bf16_ar_seedB: {'n': 100, 'top1': 99.0, 'top5': 100.0, 'IS': 8.966503143310547, 'IS_std': 0.15135768055915833, 'FID_vs_bf16': 113.2002944946289, 'KID_vs_bf16': -0.0033888458274304867, 'KID_std': 0.0008666547946631908, 'time_s': 15.88207401399999, 'peak_vram_gb': 5.295804928, 'weight_gb': None}
+2026-12-04 07:49:56  [qmetrics] gptb_ar: {'n': 100, 'top1': 95.0, 'top5': 99.0, 'IS': 8.643875122070312, 'IS_std': 0.2853538990020752, 'FID_vs_bf16': 107.91551971435547, 'KID_vs_bf16': -0.002747251885011792, 'KID_std': 0.0008810749277472496, 'time_s': 5.286875832999958, 'peak_vram_gb': 1.040111616, 'weight_gb': None}
+2026-12-04 07:50:02  [qmetrics] lantern_bf16: {'n': 100, 'top1': 94.0, 'top5': 99.0, 'IS': 8.639703750610352, 'IS_std': 0.6204118132591248, 'FID_vs_bf16': 108.37940216064453, 'KID_vs_bf16': -0.0029507684521377087, 'KID_std': 0.0007774275727570057, 'time_s': 27.490466863999973, 'alpha': 0.8883343882137781, 'target_calls': 128.13, 'draft_calls': 613.51, 'peak_vram_gb': 4.999938048, 'weight_gb': None}
+2026-12-04 07:50:09  [qmetrics] xxl_awq4_ar: {'n': 100, 'top1': 97.0, 'top5': 100.0, 'IS': 9.09420394897461, 'IS_std': 0.21640408039093018, 'FID_vs_bf16': 96.16565704345703, 'KID_vs_bf16': -0.0036908816546201706, 'KID_std': 0.0006908291252329946, 'time_s': 27.12618901200001, 'peak_vram_gb': 3.195099136, 'weight_gb': 0.816347136}
+2026-12-04 07:50:15  [qmetrics] lantern_awq4: {'n': 100, 'top1': 94.0, 'top5': 98.0, 'IS': 8.864542961120605, 'IS_std': 0.4556911289691925, 'FID_vs_bf16': 109.5950698852539, 'KID_vs_bf16': -0.0028897069860249758, 'KID_std': 0.0008190649677999318, 'time_s': 38.86126735200007, 'alpha': 0.8854830655708217, 'target_calls': 128.48, 'draft_calls': 614.65, 'peak_vram_gb': 2.900280832, 'weight_gb': 0.816347136}
+2026-12-04 07:50:22  [qmetrics] xxl_gptq4_ar: {'n': 100, 'top1': 96.0, 'top5': 99.0, 'IS': 8.828539848327637, 'IS_std': 0.393429160118103, 'FID_vs_bf16': 110.71587371826172, 'KID_vs_bf16': -0.003324205754324794, 'KID_std': 0.0007726969779469073, 'time_s': 26.168681687000063, 'peak_vram_gb': 3.201980416, 'weight_gb': 0.815364096}
+2026-12-04 07:50:29  [qmetrics] lantern_gptq4: {'n': 100, 'top1': 95.0, 'top5': 100.0, 'IS': 8.838676452636719, 'IS_std': 0.1976114809513092, 'FID_vs_bf16': 110.68289184570312, 'KID_vs_bf16': -0.0030683898366987705, 'KID_std': 0.0007152068428695202, 'time_s': 39.4182424939999, 'alpha': 0.88873946612385, 'target_calls': 128.17, 'draft_calls': 613.15, 'peak_vram_gb': 2.907162112, 'weight_gb': 0.815364096}
+2026-12-04 07:50:29  --- stage qmetrics finished in 1.1 min ---
+2026-12-04 07:50:29  === all requested stages finished ===

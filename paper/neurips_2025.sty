@@ -1,0 +1,43 @@
+% ---------------------------------------------------------------------------------------------
+% STAND-IN for the official NeurIPS 2025 style file, used only to compile and check the page
+% count offline. Replace with the official neurips_2025.sty from
+% https://media.neurips.cc/Conferences/NeurIPS2025/Styles.zip (or use Overleaf's NeurIPS 2025
+% template) before submitting. Geometry and fonts match the official file (5.5in x 9in, Times 10pt).
+% ---------------------------------------------------------------------------------------------
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{neurips_2025}[2025/01/01 stand-in]
+\newif\if@preprint\@preprintfalse
+\newif\if@finalv\@finalvfalse
+\DeclareOption{preprint}{\@preprinttrue}
+\DeclareOption{final}{\@finalvtrue}
+\DeclareOption{nonatbib}{}
+\ProcessOptions\relax
+\RequirePackage[numbers,sort&compress]{natbib}
+\RequirePackage[letterpaper,textwidth=5.5in,textheight=9in,top=1in,headheight=12pt,headsep=25pt,footskip=30pt]{geometry}
+\renewcommand{\rmdefault}{ptm}
+\renewcommand{\sfdefault}{phv}
+\widowpenalty=10000 \clubpenalty=10000 \flushbottom \sloppy
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\renewcommand{\normalsize}{\@setfontsize\normalsize\@xpt\@xipt\abovedisplayskip 7pt plus2pt minus5pt\belowdisplayskip \abovedisplayskip\abovedisplayshortskip 0pt plus3pt\belowdisplayshortskip 4pt plus3pt minus3pt}
+\normalsize
+\renewcommand{\small}{\@setfontsize\small\@ixpt{10}}
+\renewcommand{\footnotesize}{\@setfontsize\footnotesize\@viiipt{9.5}}
+\renewcommand{\scriptsize}{\@setfontsize\scriptsize\@viipt\@viiipt}
+\renewcommand{\large}{\@setfontsize\large\@xiipt{14}}
+\renewcommand{\Large}{\@setfontsize\Large\@xivpt{16}}
+\providecommand{\section}{}\renewcommand{\section}{\@startsection{section}{1}{\z@}{-2.0ex plus -0.5ex minus -0.2ex}{1.5ex plus 0.3ex minus 0.2ex}{\large\bf\raggedright}}
+\providecommand{\subsection}{}\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{-1.8ex plus -0.5ex minus -0.2ex}{0.8ex plus 0.2ex}{\normalsize\bf\raggedright}}
+\providecommand{\paragraph}{}\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}{1.5ex plus 0.5ex minus 0.2ex}{-1em}{\normalsize\bf}}
+\def\toptitlebar{\hrule height4pt\vskip .25in\vskip -\parskip}
+\def\bottomtitlebar{\vskip .29in\vskip -\parskip\hrule height1pt\vskip .09in}
+\renewcommand{\maketitle}{\par\begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}
+  \vbox{\hsize\textwidth\linewidth\hsize\vskip 0.1in\toptitlebar\centering{\LARGE\bf \@title\par}\bottomtitlebar
+  \def\And{\end{tabular}\hfil\linebreak[0]\hfil\begin{tabular}[t]{c}\bf\rule{\z@}{24\p@}\ignorespaces}%
+  \begin{tabular}[t]{c}\bf\rule{\z@}{24\p@}\@author\end{tabular}\vskip 0.3in minus 0.1in}
+  \endgroup\let\maketitle\relax\let\thanks\relax}
+\renewenvironment{abstract}{\vskip 0.075in\centerline{\large\bf Abstract}\vspace{0.5ex}\begin{quote}}{\par\end{quote}\vskip 1ex}
+\if@preprint
+  \def\ps@neuripsfoot{\def\@oddfoot{\small Preprint.\hfil\thepage}\let\@evenfoot\@oddfoot\def\@oddhead{}\def\@evenhead{}}
+  \AtBeginDocument{\pagestyle{neuripsfoot}\thispagestyle{neuripsfoot}}
+\fi

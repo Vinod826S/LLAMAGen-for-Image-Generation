@@ -1,0 +1,124 @@
+\documentclass{article}
+\usepackage[preprint]{neurips_2025}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts,amsmath,amssymb,amsthm}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,skip=3pt}
+\newtheorem{proposition}{Proposition}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\KL}{\mathrm{KL}}
+
+\title{No Free Lunch in Relaxed Speculative Decoding:\\ Auditing LANTERN and 4-bit Quantization on LlamaGen}
+
+\author{Vinod Srinivasan \\ STATS 425: LLMs for Text Mining}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A $384^2$ LlamaGen image takes 576 sequential forward passes of a 1.4B-parameter transformer. We combine two LLM inference techniques to cut this cost on an 8\,GB laptop GPU: relaxed speculative decoding (LANTERN) with the 111M LlamaGen model as drafter, and 4-bit weight-only quantization (RTN, AWQ, GPTQ) of the 1.4B judge. LANTERN cuts judge passes $4.5\times$ and latency $3.3\times$, and a 4-bit judge cuts peak memory from 5.0 to 2.9\,GB. We then audit what this costs. We prove that any relaxed acceptance rule pays for each unit of extra acceptance with one unit of total-variation distance from the judge; at its default setting LANTERN passes through 90\% of the drafter--judge gap. A teacher-forced predictor estimates judge calls without generating images and matches real runs within 4\%. GPTQ overfits its calibration data (26$\times$ held-out error gap with one image) and at best ties plain rounding; AWQ is the most faithful. On ImageNet, FID at the default guidance scale 4 hides these costs: it barely separates the drafter from the judge on 1k images and even favours quantized judges on 10k (7.9 vs.\ 8.6). At the FID-optimal scale 1.75, LANTERN accepts 99\% of drafts and its images fall to the drafter's quality (FID 44.1 vs.\ 38.9 for the judge and 44.2 for the drafter; top-1 73.7 vs.\ 87.5 and 70.1), while a 4-bit AWQ judge stays close to BF16 (40.4, 86.2). Finally, 20-image FID ranks the drafter above the judge.
+\end{abstract}
+
+\section{Introduction}
+LlamaGen~\cite{sun2024llamagen} shows that a vanilla Llama decoder over VQ image tokens rivals diffusion models, but it also inherits LLM decoding: every token needs a full forward pass, and at batch size one the GPU is bound by moving weights, not by arithmetic. Two families of LLM tools target exactly this regime. \emph{Speculative decoding} (SD)~\cite{leviathan2023fast,chen2023accelerating} lets a small drafter propose $\gamma$ tokens that the large model verifies in one pass, losslessly. \emph{Weight-only quantization}~\cite{frantar2023gptq,lin2024awq} shrinks the bytes moved per pass. For images, exact SD gains little because next-token distributions are flat; LANTERN~\cite{jang2025lantern} relaxes the acceptance test using latent-space neighbourhoods of codebook entries, a line refined by LANTERN++~\cite{park2025lanternpp}, GSD~\cite{so2025gsd}, COOL-SD~\cite{li2026coolsd} and VVS~\cite{dong2026vvs}. PTQ for AR image models is studied by PTQ4ARVG~\cite{liu2026ptq4arvg}; quantized self-speculation exists for LLMs~\cite{zhao2024qspec}.
+
+We implement this stack on LlamaGen (GPT-B 111M drafter, GPT-XXL 1.4B judge, $384^2$) and ask how much of the judge survives. Contributions:
+\textbf{(1)} an end-to-end system with measured speed and memory on a laptop RTX~4060, plus 10k-image cloud evaluations;
+\textbf{(2)} a no-free-lunch proposition for relaxed SD and a \emph{latent} TV/KL measure that separates harmful from harmless distribution shift;
+\textbf{(3)} a teacher-forced acceptance predictor validated against real decoding;
+\textbf{(4)} a quantization audit of 13 configurations showing GPTQ's calibration overfitting, a gap between layer-wise and model-level fidelity, and error cancellation across CFG branches;
+\textbf{(5)} an ImageNet study across guidance scales and sample sizes showing that LANTERN's quality cost depends strongly on CFG and is invisible to FID at CFG 4 and to small evaluations.
+
+\section{Method}
+\paragraph{Setup.} The VQ tokenizer maps a $384^2$ image to $24\times24=576$ codes from a 16,384-entry codebook with 8-dimensional $\ell_2$-normalized embeddings $e_x$. Both models produce CFG-guided next-token distributions $\ell = \ell_u + s(\ell_c-\ell_u)$~\cite{ho2022cfg}, $s=4$ unless stated; we write $p$ for the judge and $q$ for the drafter. Exact SD accepts a draft $\hat x\sim q$ with probability $\min(1,p(\hat x)/q(\hat x))$ and otherwise resamples from $(p-q)_+$, which makes the output distributed exactly as $p$. LANTERN replaces $p(\hat x)$ by $\tilde p(\hat x)=\min\big(\sum_{x\in N_K(\hat x)}p(x),\;p(\hat x)+\delta\big)$, where $N_K(\hat x)$ are the $K$ nearest codebook entries; we use $K=64$, $\delta=0.05$, $\gamma=4$.
+
+\paragraph{Latent divergences.} To ask whether a distribution shift matters \emph{visually}, we smooth both distributions with the stochastic map $S_K$ that spreads each code's mass uniformly over its $K$ nearest neighbours, $(S_Kp)(x)=\tfrac1K\sum_{y:\,x\in N_K(y)}p(y)$, and report latent $\TV_K=\TV(S_Kp,S_Kq)$ and latent $\KL_K$. Because $S_K$ is a Markov kernel, latent divergences never exceed their exact counterparts; shifts between interchangeable neighbours are discounted, shifts across regions of the codebook are not.
+
+\begin{proposition}[No free lunch]\label{prop}
+Let any acceptance rule accept $\hat x$ with probability $a(\hat x)\ge\min(1,p(\hat x)/q(\hat x))$, and let the output be the accepted draft or, on rejection, any resample. Then the one-step output distribution $\pi$ satisfies $\TV(\pi,p)\ge\alpha-\alpha_{\mathrm{exact}}$, where $\alpha=\sum_x q(x)a(x)$ and $\alpha_{\mathrm{exact}}=\sum_x\min(p,q)$. LANTERN's resampling from $(p-q)_+$ attains equality.
+\end{proposition}
+\begin{proof}[Proof sketch]
+Let $A(x)=q(x)a(x)$. If $q(x)\le p(x)$ the condition forces $A(x)=q(x)=\min(p,q)$; if $q(x)>p(x)$ then $A(x)\ge p(x)$. Since $\pi\ge A$, $\TV(\pi,p)\ge\sum_x(A-p)_+=\sum_{q>p}(A-\min(p,q))=\alpha-\alpha_{\mathrm{exact}}$. With resampling from $(p-q)_+$, $\pi$ exceeds $p$ only where $q>p$, by exactly $A-p$, so the bound is tight.
+\end{proof}
+Relaxation therefore cannot buy acceptance for free: it can only choose \emph{where} the displaced mass goes, which is what latent divergences measure. COOL-SD~\cite{li2026coolsd} bounds the multi-step TV from above; Proposition~\ref{prop} is a complementary one-step lower bound valid for every relaxed rule.
+
+\paragraph{Teacher-forced acceptance predictor.} On reference sequences sampled from the judge, we compute $p$ and $q$ at all 576 positions in one parallel pass each, and obtain the per-token acceptance $\alpha=\E_t\sum_x\min(q,\tilde p)$ for any $(K,\delta)$ without generating images. Assuming i.i.d.\ acceptance, judge calls per image are $1+575/\E[\text{tokens per call}]$ with $\E[\text{tokens per call}]=(1-\alpha^{\gamma+1})/(1-\alpha)$.
+
+\paragraph{Quantization.} We quantize every linear layer of the 48 judge blocks to $b\in\{3,4\}$ bits (asymmetric, group size 128, two codes packed per byte) with RTN, AWQ~\cite{lin2024awq} (per-channel scale grid search) or GPTQ~\cite{frantar2023gptq} (Cholesky inverse Hessian, lazy batch updates; optionally act-order with static groups). Blocks are quantized sequentially from three calibration sources: \emph{prefix-64} (first 64 positions of 4 images, 512 rows, as in our initial notebook), \emph{random-512} (512 rows over all positions of 8 images) and \emph{full} (all 9,216 rows of 8 images). We record each layer's output error on calibration and held-out rows, and the model's KL, latent KL and top-1 agreement with the BF16 judge on 32 held-out images.
+
+\section{Experiments}
+\paragraph{Speed and memory.} Table~\ref{tab:speed} reports batch-1 latency on the laptop. Exact SD accepts only 21\% of drafted tokens and is no faster than plain decoding. LANTERN needs 128 judge calls instead of 576 and is $3.3\times$ faster. A 4-bit judge cuts peak memory by 42\% but, without fused kernels, its forward pass is $1.6\times$ slower than BF16 (198 vs.\ 122\,ms), so the 4-bit pipelines are $2.3\times$ rather than $3.3\times$ faster than baseline.
+
+\begin{table}[t]
+\centering\small
+\caption{Batch-1 decoding on an RTX 4060 Laptop GPU (8\,GB). $\alpha_{\text{blk}}$: accepted / drafted tokens (as usually reported); predicted judge calls come from the teacher-forced predictor (Sec.~2) without generating images. LANTERN rows use $K{=}64$.}\label{tab:speed}
+\input{tables/tab_speed.tex}
+\end{table}
+
+\paragraph{The predictor is accurate.} Predicted judge calls match measured ones within 4\% for exact SD and within 1\% for LANTERN at every $\delta$ (Table~\ref{tab:speed}), and per-token $\alpha$ converts to the reported $\alpha_{\text{blk}}$ ($0.872$ predicted vs.\ $0.888$ measured). Block rates understate per-token acceptance (0.21 vs.\ 0.44 for exact SD).
+
+\paragraph{Where LANTERN's speed comes from.} Figure~\ref{fig:pareto} sweeps $K\in\{4,\dots,256\}$ and $\delta\in[0.005,1]$. Every configuration lies on the line $\alpha=\alpha_{\text{exact}}+\TV$ predicted by Proposition~\ref{prop}. Saturation sets in quickly: $\delta\ge0.05$ adds almost nothing, so $K$ alone decides how far the relaxation goes. At our default, LANTERN moves 0.50 of each next-token distribution, against 0.555 between the drafter and the judge; after latent smoothing the shift is 0.376 versus 0.425. Roughly 90\% of the drafter--judge discrepancy is passed through, most of it \emph{not} between interchangeable neighbours; smaller $K$ trades speed for faithfulness along the same line.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/sweep_pareto.pdf}
+\caption{Predicted per-token acceptance versus one-step distortion for LANTERN with $K$ neighbours and $\delta\in\{0,0.005,\dots,1\}$, averaged over 32 reference images (576 positions each). Left: exact TV lies on $\alpha=\alpha_{\text{exact}}+\TV$ (Proposition~\ref{prop}). Right: latent TV after $K{=}64$ smoothing. Dashed: drafter alone.}\label{fig:pareto}
+\end{figure}
+
+\paragraph{Quantization fidelity.} Table~\ref{tab:quant} compares 13 configurations. AWQ-4 is the most faithful (KL 0.156) and insensitive to the calibration source. GPTQ-4 drives calibration error far below RTN (0.4--2.1 vs.\ $7.3\times10^{-3}$) but is \emph{worse} on held-out rows (8.8--22.7) and, at best, ties RTN on model-level KL. The act-order variant used in our initial study is the worst (KL 0.51, 100$\times$ gap). A dedicated sweep (Fig.~\ref{fig:calib}) confirms overfitting: GPTQ's held-out/calibration gap falls from $26\times$ with one image (1,152 rows, fewer than the 4,096 inputs of the widest layer) to $1.8\times$ with 128 images, while AWQ's stays near $1\times$. Yet even with 128 images GPTQ remains less faithful than plain RTN: in this model, per-layer reconstruction on calibration data is the wrong objective. At 3 bits all methods degrade sharply (KL $\ge0.75$). Quantizing the judge barely changes LANTERN's acceptance (predicted 0.942--0.946 for all 4-bit judges vs.\ 0.946 for BF16).
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3.6pt}
+\caption{Fidelity of quantized GPT-XXL to the BF16 judge on 32 held-out reference images (CFG-guided distributions). Layer error is relative output MSE averaged over 240 linear layers on calibration vs.\ held-out activation rows. Latent: after $K{=}64$ smoothing. $^\dagger$act-order with static groups.}\label{tab:quant}
+\input{tables/tab_quant.tex}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/calib_sweep.pdf}
+\caption{Calibration-size sweep (A100). Left: held-out/calibration layer-error ratio (overfitting gap). Right: model-level KL to the BF16 judge on 32 held-out images.}\label{fig:calib}
+\end{figure}
+
+\paragraph{CFG amplifies, and partially cancels, quantization error.} Guidance multiplies logit errors by up to $s$: AWQ-4's KL is 0.037 on conditional logits alone and 0.156 after guidance ($s{=}4$). Yet quantizing only one branch is worse: 0.543 for the conditional branch only and 0.258 for the unconditional branch only (RTN-4 and GPTQ-4 behave the same way). Errors in the two branches are correlated, since they share weights and similar inputs, and partially cancel in $\ell_c-\ell_u$, so mixed-precision guidance is counter-productive.
+
+
+
+\paragraph{Quantized self-speculation.} Using the AWQ-4 judge as the drafter for the BF16 judge raises \emph{lossless} block acceptance from 0.21 to 0.65 and halves judge calls (162 vs.\ 316; predicted 171) with no distribution shift. It is slow here (342\,s per image) only because our unfused 4-bit forward is slower than BF16; with fused W4A16 kernels it becomes an exact alternative to relaxation.
+
+\paragraph{ImageNet quality: at CFG 4, FID rewards distortion.} Table~\ref{tab:imagenet} reports the ADM evaluator~\cite{dhariwal2021adm} (FID~\cite{heusel2017fid}, IS~\cite{salimans2016is}, precision/recall~\cite{kynkaanniemi2019pr}) against the ImageNet $256^2$ reference batch, plus the top-1 accuracy of a pretrained ViT-B/16~\cite{dosovitskiy2021vit} for the intended class. Image $i$ uses class $i \bmod 1000$, so 1k-image sets contain every class once. On 10k images at $s=4$, both 4-bit judges obtain \emph{lower} FID than BF16 (7.9 vs.\ 8.6) at equal precision, recall and top-1. $s=4$ is far above the FID-optimal scale, so samples are over-concentrated and any perturbation that adds diversity is rewarded: FID cannot detect the less faithful model that Table~\ref{tab:quant} measures. On the same 1,000 classes at $s=4$, FID barely separates any method (38.7--39.7, against a 0.5 s.d.\ for 1k-image subsets), not even GPT-B from the judge. IS and top-1 do: LANTERN lies between drafter and judge (IS 361--376 vs.\ 291 and 426; top-1 94.4--95.5 vs.\ 90.8 and 96.8).
+
+\begin{table}[t]
+\centering\small
+\caption{ImageNet $256^2$ evaluation (ADM evaluator; ViT-B/16 top-1 for the intended class). 1k-image blocks use the same 1,000 classes for every method. Values within a block are comparable; FID is strongly biased by sample size, so not across blocks.}\label{tab:imagenet}
+\input{tables/tab_imagenet.tex}
+\end{table}
+
+\paragraph{At the FID-optimal scale, LANTERN reverts to the drafter.} We repeat the comparison at $s=1.75$, the scale LlamaGen uses to sample GPT-XXL at $384^2$ (Table~\ref{tab:imagenet}, bottom). The ranking is now unambiguous. AWQ-4 stays close to BF16 (FID 40.4 vs.\ 38.9, top-1 86.2 vs.\ 87.5), but LANTERN loses nearly everything the judge adds over the drafter: FID 44.1 (GPT-B 44.2), IS 130 (GPT-B 119, judge 256), recall 0.72 (0.71, 0.81) and top-1 73.7 (70.1, 87.5), with a measured acceptance of 0.991 (117 judge calls). Figure~\ref{fig:cfg}a,b applies the teacher-forced predictor to judge samples at each scale. Lowering $s$ shrinks the drafter--judge gap (TV 0.56 at $s{=}4$, 0.39 at $s{=}1.75$) but also flattens $p$ (entropy 6.2 to 7.3 nats), so $K{=}64$ neighbourhoods hold enough judge mass to accept almost every draft: LANTERN passes through 90\% of the gap at $s{=}4$ and 99\% at $s\le1.75$. Strong guidance makes even GPT-B class-consistent (top-1 90.0 at $s{=}4$ vs.\ 70.1 at $s{=}1.75$), so at $s{=}4$ passing the drafter through costs little visible quality; at the scale chosen for quality, the drafter is much worse and LANTERN inherits it. A fixed $(K,\delta)$ is not a fixed quality level. Lower guidance also helps the exact alternatives: exact SD needs 246 instead of 327 judge calls and lossless AWQ-4 self-speculation 145, while quantization KL falls $5\times$ from $s{=}4$ to $s{=}1$ (0.153 to 0.031), consistent with the branch analysis above.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/cfg_and_n.pdf}
+\caption{(a,\,b) Effect of the guidance scale, teacher-forced on 16 judge samples per scale (grey: $s=1.75$, $s=4$): predicted judge calls and one-step TV to the judge. (c,\,d) FID and ViT top-1 on random $N$-image subsets of the 10k-image $s=4$ sets (mean $\pm$ s.d.; grey: $N=20$).}\label{fig:cfg}
+\end{figure}
+
+\paragraph{How many images does an evaluation need?} Figure~\ref{fig:cfg}c,d recomputes FID and top-1 on random $N$-image subsets of the 10k sets. At $N=20$, every model scores FID 266--278 with a standard deviation of 10--15, and GPT-B is ranked \emph{best}; it stays ahead of the 1.4B judge up to $N=500$ and falls clearly behind only from 2k images, while the 4-bit/BF16 difference appears only at 5k--10k. Top-1 shows GPT-B's 7-point deficit already at 100 images. Small studies, including our own initial 20-image evaluation, should not rely on FID.
+
+
+
+\section{Discussion and limitations}
+LANTERN's speed-up on LlamaGen is real but is purchased, unit for unit, by letting the drafter's distribution through. At high guidance this is hard to see, because the drafter is already class-consistent and FID barely separates drafter from judge; at the guidance scale used for quality, LANTERN produces drafter-quality images. Relaxed SD should be tuned and reported per guidance scale, against divergences from the judge and image-level metrics, not FID alone. Quantization is nearly free in acceptance but not in fidelity, and calibration should target model-level, not layer-level, error. Limitations: one model family; speculative FID uses 1k images; the 4-bit-judge LANTERN sets and all $s=1.75$ sets were generated in FP16 on T4 GPUs; timings use unfused PyTorch. Future work: fused W4A16 kernels for self-speculation and per-scale $(K,\delta)$ under a latent-TV budget.
+
+{\small
+\bibliographystyle{plainnat}
+\bibliography{refs}
+}
+\end{document}

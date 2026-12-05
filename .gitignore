@@ -1,0 +1,19 @@
+# large or regenerable artifacts
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npz
+*_pool.npy
+samples/
+outputs/
+pretrained_models/
+__pycache__/
+.ipynb_checkpoints/
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz

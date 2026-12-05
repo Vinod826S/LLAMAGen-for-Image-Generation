@@ -1,0 +1,108 @@
+{
+ "d0.0": {
+  "delta": 0.0,
+  "drafter": "xxl_awq4_full",
+  "summary": {
+   "alpha": 0.6460580549356527,
+   "target_calls": 161.75,
+   "draft_calls": 721.0,
+   "time_s": 342.5412140999997,
+   "n": 4
+  },
+  "per_image": [
+   {
+    "alpha": 0.6428571428571429,
+    "accepted": 414,
+    "drafted": 644,
+    "target_calls": 162,
+    "draft_calls": 723,
+    "time_s": 491.3797322999999,
+    "cls": 0,
+    "seed": 5000
+   },
+   {
+    "alpha": 0.6398763523956723,
+    "accepted": 414,
+    "drafted": 647,
+    "target_calls": 163,
+    "draft_calls": 725,
+    "time_s": 175.34877169999982,
+    "cls": 10,
+    "seed": 5001
+   },
+   {
+    "alpha": 0.6530612244897959,
+    "accepted": 416,
+    "drafted": 637,
+    "target_calls": 161,
+    "draft_calls": 716,
+    "time_s": 519.9265913999998,
+    "cls": 20,
+    "seed": 5002
+   },
+   {
+    "alpha": 0.6484375,
+    "accepted": 415,
+    "drafted": 640,
+    "target_calls": 161,
+    "draft_calls": 720,
+    "time_s": 183.50976099999934,
+    "cls": 30,
+    "seed": 5003
+   }
+  ]
+ },
+ "d0.05": {
+  "delta": 0.05,
+  "drafter": "xxl_awq4_full",
+  "summary": {
+   "alpha": 0.9940697847620465,
+   "target_calls": 116.75,
+   "draft_calls": 578.0,
+   "time_s": 162.25379277500042,
+   "n": 4
+  },
+  "per_image": [
+   {
+    "alpha": 1.0,
+    "accepted": 460,
+    "drafted": 460,
+    "target_calls": 116,
+    "draft_calls": 576,
+    "time_s": 202.49019829999997,
+    "cls": 0,
+    "seed": 5000
+   },
+   {
+    "alpha": 0.9913793103448276,
+    "accepted": 460,
+    "drafted": 464,
+    "target_calls": 117,
+    "draft_calls": 579,
+    "time_s": 148.4566775000003,
+    "cls": 10,
+    "seed": 5001
+   },
+   {
+    "alpha": 0.9935205183585313,
+    "accepted": 460,
+    "drafted": 463,
+    "target_calls": 117,
+    "draft_calls": 578,
+    "time_s": 146.7104091000001,
+    "cls": 20,
+    "seed": 5002
+   },
+   {
+    "alpha": 0.9913793103448276,
+    "accepted": 460,
+    "drafted": 464,
+    "target_calls": 117,
+    "draft_calls": 579,
+    "time_s": 151.3578862000013,
+    "cls": 30,
+    "seed": 5003
+   }
+  ]
+ }
+}

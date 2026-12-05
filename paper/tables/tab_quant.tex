@@ -1,0 +1,19 @@
+\begin{tabular}{@{}llr rr rr rr r@{}}\toprule
+& & & \multicolumn{2}{c}{layer rel.\ MSE ($\times 10^{-3}$)} & \multicolumn{2}{c}{KL to BF16 $\downarrow$} & \multicolumn{2}{c}{top-1 agree. $\uparrow$} & \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+method & bits & calib. & calib. & held-out & exact & latent & exact & latent & PPL \\\midrule
+BF16 judge & 16 & -- & -- & -- & 0 & 0 & 1.00 & 1.00 & 391 \\
+GPT-B drafter & 16 & -- & -- & -- & 1.46 & 0.81 & 0.13 & 0.44 & 1645 \\\midrule
+RTN & 4 & -- & 7.3 & 7.3 & 0.223 & 0.123 & 0.50 & 0.78 & 483 \\
+AWQ & 4 & prefix-64 & 5.5 & 7.0 & 0.158 & 0.087 & 0.55 & 0.81 & 457 \\
+AWQ & 4 & random-512 & 6.2 & 6.5 & 0.159 & 0.088 & 0.55 & 0.81 & 455 \\
+AWQ & 4 & full & 6.1 & 6.3 & 0.156 & 0.086 & 0.56 & 0.81 & 454 \\
+GPTQ$^\dagger$ & 4 & prefix-64 & 0.2 & 22.7 & 0.511 & 0.285 & 0.36 & 0.67 & 641 \\
+GPTQ & 4 & prefix-64 & 0.4 & 11.4 & 0.302 & 0.167 & 0.45 & 0.74 & 522 \\
+GPTQ & 4 & random-512 & 0.6 & 13.6 & 0.269 & 0.149 & 0.47 & 0.76 & 505 \\
+GPTQ & 4 & full & 2.1 & 8.8 & 0.222 & 0.122 & 0.50 & 0.78 & 483 \\
+\midrule
+RTN & 3 & -- & 32.7 & 32.6 & 1.052 & 0.590 & 0.20 & 0.52 & 1107 \\
+AWQ & 3 & full & 27.8 & 28.4 & 0.754 & 0.420 & 0.26 & 0.60 & 822 \\
+GPTQ & 3 & full & 10.3 & 39.3 & 0.915 & 0.510 & 0.23 & 0.56 & 971 \\
+\bottomrule\end{tabular}

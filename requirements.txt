@@ -1,0 +1,8 @@
+torch>=2.1
+torchvision
+numpy<2
+scipy
+huggingface_hub
+matplotlib
+modal            # cloud runs (optional)
+# ImageNet evaluation (ADM evaluator): tensorflow 2.16, run in a separate environment
