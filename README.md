@@ -75,7 +75,6 @@ modal run --detach modal_ar.py --step gen --n 10000 && modal run modal_ar.py --s
 | Short form | Full form |
 |---|---|
 | AR | Autoregressive |
-| LANTERN | LAtent Neighbor TEmporal Relaxation for speculative decoding (relaxed SD for images) |
 | CFG | Classifier-Free Guidance |
 | RTN | Round-To-Nearest |
 | GPTQ | Generative Pre-trained Transformer Quantization |
