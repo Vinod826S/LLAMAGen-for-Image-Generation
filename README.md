@@ -1,7 +1,7 @@
 # No Free Lunch in Relaxed Speculative Decoding
 ### LANTERN and 4-bit Quantization on LlamaGen
 
-Vinod Srinivasan, STATS 425: LLMs for Text Mining (final report). Paper: [`paper/main.pdf`](paper/main.pdf).
+Paper: [`paper/main.pdf`](paper/main.pdf).
 
 We speed up class-conditional [LlamaGen](https://github.com/FoundationVision/LlamaGen) image generation
 (GPT-XXL 1.4B "judge", 384×384, 576 tokens per image) on an 8 GB laptop GPU with
