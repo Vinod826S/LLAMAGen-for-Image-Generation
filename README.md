@@ -16,8 +16,8 @@ and then audit what the speed-up costs.
 | | |
 |---|---|
 | LANTERN (K=64, δ=0.05) | 576 → 128 judge passes, **3.3×** lower latency (RTX 4060 Laptop) |
-| 4-bit judge | peak memory 5.0 → 2.9 GB; AWQ-4 is the most faithful quantizer |
-| No-free-lunch proposition | any relaxed acceptance rule: TV(output, judge) ≥ α − α_exact; LANTERN attains equality |
+| 4-bit judge | peak memory 5.0 → 2.9 GB, AWQ-4 is the most faithful quantizer |
+| No-free-lunch proposition | any relaxed acceptance rule: TV(output, judge) ≥ α − α_exact, LANTERN attains equality |
 | Teacher-forced predictor | predicts judge calls without generating images, within 4% of real runs |
 | GPTQ calibration | overfits small calibration sets (26× held-out/calibration error gap with 1 image) and at best ties RTN |
 | ImageNet, CFG 4 | FID barely separates drafter, judge and LANTERN, quantized judges even get *better* 10k-image FID (7.9 vs 8.6) |
@@ -29,9 +29,9 @@ and then audit what the speed-up costs.
 | Platform | Hardware | Used for | Time and cost |
 |---|---|---|---|
 | Laptop (Local) | RTX 4060 Laptop (8 GB VRAM), Ryzen 7 8845HS, 32 GB RAM, BF16 | fidelity of 13 quantization configs, LANTERN sweep, real speculative runs, timing, self-speculation, LANTERN-BF16 at CFG 4 (1k images) | 8.9 h for the 1k LANTERN set (31.9 s/img) |
-| Modal | A100-40GB | 10k-image AR sets (GPT-B 0.21, XXL BF16 1.59, AWQ-4 2.13, GPTQ-4 2.29 s/img), calibration sweep ($0.88) | ~$44 total | $30 free credits provided by the platform
+| Modal | A100-40GB | 10k-image AR sets (GPT-B 0.21, XXL BF16 1.59, AWQ-4 2.13, GPTQ-4 2.29 s/img), calibration sweep | $44 total | $30 free credits provided by the platform
 | Modal | T4 | ImageNet FID/IS/P/R and ViT top-1 | (included above) |
-| Kaggle | 2× T4, FP16 | LANTERN with AWQ-4/GPTQ-4 judges at CFG 4 (1k each); CFG-1.75 study and CFG sweep | ~18 GPU-hours (free tier) |
+| Kaggle | 2× T4, FP16 | LANTERN with AWQ-4/GPTQ-4 judges at CFG 4 (1k each), CFG-1.75 study and CFG sweep | 18 GPU-hours (free tier) |
 
 ## Repository layout
 
@@ -85,9 +85,4 @@ modal run --detach modal_ar.py --step gen --n 10000 && modal run modal_ar.py --s
 | FP16 / FP32 | Floating Point, 16-bit / 32-bit |
 | GPT-B / GPT-XXL | LlamaGen's Base (111M) / Extra-Extra-Large (1.4B) models |
 | FID | Fréchet Inception Distance |
-| sFID | spatial Fréchet Inception Distance |
 | IS | Inception Score |
-| ViT | Vision Transformer |
-| ADM | Ablated Diffusion Model (OpenAI's ImageNet evaluator) |
-| KV cache | Key–Value cache |
-| PPL | Perplexity |
