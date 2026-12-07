@@ -69,3 +69,30 @@ python run_experiments.py                       # laptop experiments -> outputs/
 python spec_worker.py --method lantern_bf16 --n 1000 --calib outputs/report/refs/tokens.pt
 modal run --detach modal_ar.py --step gen --n 10000 && modal run modal_ar.py --step eval
 ```
+
+## Vocabulary
+
+| Short form | Full form |
+|---|---|
+| AR | Autoregressive |
+| SD | Speculative Decoding |
+| LANTERN | LAtent Neighbor TEmporal Relaxation for speculative decoding (relaxed SD for images) |
+| CFG | Classifier-Free Guidance |
+| VQ | Vector Quantization |
+| PTQ | Post-Training Quantization |
+| RTN | Round-To-Nearest |
+| GPTQ | Generative Pre-trained Transformer Quantization |
+| AWQ | Activation-aware Weight Quantization |
+| W4 / W3 | 4-bit / 3-bit Weights |
+| BF16 | Brain Floating Point, 16-bit |
+| FP16 / FP32 | Floating Point, 16-bit / 32-bit |
+| GPT-B / GPT-XXL | LlamaGen's Base (111M) / Extra-Extra-Large (1.4B) models |
+| KL | Kullback–Leibler divergence |
+| TV | Total Variation distance |
+| FID | Fréchet Inception Distance |
+| sFID | spatial Fréchet Inception Distance |
+| IS | Inception Score |
+| ViT | Vision Transformer |
+| ADM | Ablated Diffusion Model (OpenAI's ImageNet evaluator) |
+| KV cache | Key–Value cache |
+| PPL | Perplexity |
