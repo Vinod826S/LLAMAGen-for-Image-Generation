@@ -1,5 +1,5 @@
 # No Free Lunch in Relaxed Speculative Decoding
-### Auditing LANTERN and 4-bit Quantization on LlamaGen
+### LANTERN and 4-bit Quantization on LlamaGen
 
 Vinod Srinivasan, STATS 425: LLMs for Text Mining (final report). Paper: [`paper/main.pdf`](paper/main.pdf).
 
