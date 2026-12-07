@@ -20,7 +20,7 @@ and then audit what the speed-up costs.
 | No-free-lunch proposition | any relaxed acceptance rule: TV(output, judge) ≥ α − α_exact; LANTERN attains equality |
 | Teacher-forced predictor | predicts judge calls without generating images, within 4% of real runs |
 | GPTQ calibration | overfits small calibration sets (26× held-out/calibration error gap with 1 image) and at best ties RTN |
-| ImageNet, CFG 4 | FID barely separates drafter, judge and LANTERN; quantized judges even get *better* 10k-image FID (7.9 vs 8.6) |
+| ImageNet, CFG 4 | FID barely separates drafter, judge and LANTERN, quantized judges even get *better* 10k-image FID (7.9 vs 8.6) |
 | ImageNet, CFG 1.75 (FID-optimal) | LANTERN accepts 99% of drafts and falls to drafter quality: FID 44.1 vs 38.9 (judge) / 44.2 (drafter), top-1 73.7 vs 87.5 / 70.1 |
 | Sample size | at 20 images, FID ranks the 111M drafter *above* the 1.4B judge |
 
