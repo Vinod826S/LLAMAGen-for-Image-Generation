@@ -60,9 +60,7 @@ python run_experiments.py                       # laptop experiments -> outputs/
 python spec_worker.py --method lantern_bf16 --n 1000 --calib outputs/report/refs/tokens.pt
 modal run --detach modal_ar.py --step gen --n 10000 && modal run modal_ar.py --step eval
 ```
-## Compute used 
-
-## Compute and cost
+## Compute usage
 
 | Where | Hardware | Used for | Time / cost |
 |---|---|---|---|
