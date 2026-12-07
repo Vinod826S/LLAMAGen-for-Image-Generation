@@ -24,6 +24,15 @@ and then audit what the speed-up costs.
 | ImageNet, CFG 1.75 (FID-optimal) | LANTERN accepts 99% of drafts and falls to drafter quality: FID 44.1 vs 38.9 (judge) / 44.2 (drafter), top-1 73.7 vs 87.5 / 70.1 |
 | Sample size | at 20 images, FID ranks the 111M drafter *above* the 1.4B judge |
 
+## Compute usage
+
+| Where | Hardware | Used for | Time / cost |
+|---|---|---|---|
+| Laptop | RTX 4060 Laptop (8 GB VRAM), Ryzen 7 8845HS, 32 GB RAM, BF16 | fidelity of 13 quantization configs, LANTERN sweep, real speculative runs, timing, self-speculation, LANTERN-BF16 at CFG 4 (1k images) | 8.9 h for the 1k LANTERN set (31.9 s/img) |
+| Modal | A100-40GB | 10k-image AR sets (GPT-B 0.21, XXL BF16 1.59, AWQ-4 2.13, GPTQ-4 2.29 s/img), calibration sweep ($0.88) | ~$44 total incl. evaluation | $30 free credits provided by the platform
+| Modal | T4 | ImageNet FID/IS/P/R and ViT top-1 | (included above) |
+| Kaggle | 2× T4, FP16 | LANTERN with AWQ-4/GPTQ-4 judges at CFG 4 (1k each); CFG-1.75 study and CFG sweep | ~18 GPU-hours (free tier) |
+
 ## Repository layout
 
 ```
@@ -60,11 +69,3 @@ python run_experiments.py                       # laptop experiments -> outputs/
 python spec_worker.py --method lantern_bf16 --n 1000 --calib outputs/report/refs/tokens.pt
 modal run --detach modal_ar.py --step gen --n 10000 && modal run modal_ar.py --step eval
 ```
-## Compute usage
-
-| Where | Hardware | Used for | Time / cost |
-|---|---|---|---|
-| Laptop | RTX 4060 Laptop (8 GB VRAM), Ryzen 7 8845HS, 32 GB RAM, BF16 | fidelity of 13 quantization configs, LANTERN sweep, real speculative runs, timing, self-speculation, LANTERN-BF16 at CFG 4 (1k images) | 8.9 h for the 1k LANTERN set (31.9 s/img) |
-| Modal | A100-40GB | 10k-image AR sets (GPT-B 0.21, XXL BF16 1.59, AWQ-4 2.13, GPTQ-4 2.29 s/img), calibration sweep ($0.88) | ~$44 total incl. evaluation | $30 free credits provided by the platform
-| Modal | T4 | ImageNet FID/IS/P/R and ViT top-1 | (included above) |
-| Kaggle | 2× T4, FP16 | LANTERN with AWQ-4/GPTQ-4 judges at CFG 4 (1k each); CFG-1.75 study and CFG sweep | ~18 GPU-hours (free tier) |
