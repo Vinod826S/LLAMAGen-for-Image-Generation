@@ -75,11 +75,8 @@ modal run --detach modal_ar.py --step gen --n 10000 && modal run modal_ar.py --s
 | Short form | Full form |
 |---|---|
 | AR | Autoregressive |
-| SD | Speculative Decoding |
 | LANTERN | LAtent Neighbor TEmporal Relaxation for speculative decoding (relaxed SD for images) |
 | CFG | Classifier-Free Guidance |
-| VQ | Vector Quantization |
-| PTQ | Post-Training Quantization |
 | RTN | Round-To-Nearest |
 | GPTQ | Generative Pre-trained Transformer Quantization |
 | AWQ | Activation-aware Weight Quantization |
@@ -87,8 +84,6 @@ modal run --detach modal_ar.py --step gen --n 10000 && modal run modal_ar.py --s
 | BF16 | Brain Floating Point, 16-bit |
 | FP16 / FP32 | Floating Point, 16-bit / 32-bit |
 | GPT-B / GPT-XXL | LlamaGen's Base (111M) / Extra-Extra-Large (1.4B) models |
-| KL | Kullback–Leibler divergence |
-| TV | Total Variation distance |
 | FID | Fréchet Inception Distance |
 | sFID | spatial Fréchet Inception Distance |
 | IS | Inception Score |
